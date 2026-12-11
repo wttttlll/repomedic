@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+      - name: Core unit tests (Docker integration excluded)
+        run: |
+          python -m pytest tests -q -m "not docker"
+      - name: Import boundary check
+        run: |
+          python -c "import core.test_runner, repomedic_mcp.bridge, repomedic_mcp.server"
+      - name: Core import does not require optional PPT dependency
+        run: |
+          python -c "import sys; sys.modules['pptx'] = None; import agent"
+
+  mcp-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+      - name: MCP package tests (in-process transport, no Docker)
+        run: |
+          python -m pytest \
+            tests/test_mcp_package.py \
+            tests/test_mcp_docker_integration.py \
+            -q
+      - name: Bridge helper tests (Docker integration tests excluded)
+        run: |
+          python -m pytest tests/test_mcp_v2.py -q -m "not docker"
+
+  docker-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+      - name: Pull test image
+        run: docker pull python:3.12-slim
+      - name: Docker integration tests
+        run: |
+          python -m pytest tests -q -m docker

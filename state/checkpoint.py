@@ -1,8 +1,8 @@
 """Checkpoint 的构建、持久化与恢复计划。
 
 Checkpoint 保存恢复所需的最小信息：完整 Messages、当前批次待执行工具、
-执行位置。真正的 Agent Resume 尚未接入 Runner；本模块只提供可靠的数据基础
-和保守的恢复决策。
+执行位置。Runner 已通过 resume_agent 接入本模块；本模块同时提供
+Checkpoint、Tool Journal 与 Messages 的一致性检查。
 """
 from __future__ import annotations
 

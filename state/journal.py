@@ -36,3 +36,4 @@ class ToolRecord:
     phase: ToolPhase
     result_json: str | None = None
     idempotency_key: str | None = None
+    operation_id: str | None = None

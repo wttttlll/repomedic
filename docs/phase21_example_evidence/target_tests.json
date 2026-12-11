@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 0,
+  "test_ids": [
+    "tests/test_order::test_discount"
+  ],
+  "failed_test_ids": [],
+  "test_count": 1,
+  "duration_seconds": 1.419,
+  "command": [
+    "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--tb=short",
+    "--junitxml=C:\\Users\\20866\\AppData\\Local\\Temp\\repomedic-junit-g3a8kjc1\\result.xml",
+    "tests/test_order.py::test_discount"
+  ],
+  "environment": {
+    "executor": "local-subprocess",
+    "python": "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
+  },
+  "targets": [
+    "tests/test_order.py::test_discount"
+  ],
+  "output_tail": ".                                                                        [100%]\n1 passed in 0.12s\n"
+}

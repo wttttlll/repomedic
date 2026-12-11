@@ -166,6 +166,7 @@ def run_real_agent(case: Case, repo: Path, workdir: Path) -> tuple[str, list[str
     import agent
     from context.context_compressor import ContextCompressor
     from sessions.session_manager import SessionManager
+    from state import SQLiteStateStore, StateManager
 
     key = os.getenv("apikey") or os.getenv("DEEPSEEK_API_KEY")
     if not key:
@@ -188,6 +189,11 @@ def run_real_agent(case: Case, repo: Path, workdir: Path) -> tuple[str, list[str
         total_budget=40_000,
         max_summary_chars=1200,
     )
+    isolated_state = StateManager(
+        SQLiteStateStore(
+            workdir / "data" / "state_data" / "agent_state.db"
+        )
+    )
 
     real_root = (PROJECT_ROOT / "demo_repo").resolve()
     if repo.resolve() == real_root:
@@ -199,6 +205,7 @@ def run_real_agent(case: Case, repo: Path, workdir: Path) -> tuple[str, list[str
             patch.object(agent, "ROOT", repo.resolve()),
             patch.object(agent, "BASE", workdir.resolve()),
             patch.object(agent, "COMPRESSOR", compressor),
+            patch.object(agent, "STATE_MANAGER", isolated_state),
         ):
             answer = agent.run_agent(
                 task=case.task,

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repomedic"
+version = "0.1.0"
+description = "RepoMedic: a minimal code-repair agent with a standalone MCP package"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.3.0,<3",
+    "openai>=1.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+ppt = ["python-pptx>=1.0", "Pillow>=9"]
+
+[project.scripts]
+repomedic = "agent:main"
+repomedic-mcp = "repomedic_mcp.server:main"
+
+[tool.setuptools]
+py-modules = ["agent", "config"]
+
+[tool.setuptools.packages.find]
+include = [
+    "core*",
+    "context*",
+    "hooks*",
+    "integrations*",
+    "repomedic_mcp*",
+    "repo_index*",
+    "runtime*",
+    "sandbox*",
+    "sessions*",
+    "skills*",
+    "state*",
+    "subagents*",
+    "tools*",
+    "verification*",
+    "workspace*",
+]
+exclude = ["tests*", "benchmarks*", "demo_repo*"]
+
+[tool.setuptools.package-data]
+skills = ["**/*.md"]
+
+[tool.pytest.ini_options]
+# Only collect real tests. integrations/test_verification.py is a helper
+# module whose name matches pytest's default collection pattern.
+testpaths = ["tests"]
+markers = [
+    "docker: requires a running Docker daemon and the local test image",
+]

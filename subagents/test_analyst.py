@@ -5,8 +5,10 @@ import json
 import os
 
 
-READ_ONLY_TOOLS = {"list_files", "read_file", "run_tests"}
-ALLOWED_FILES = {"calc.py", "test_calc.py"}
+READ_ONLY_TOOLS = {
+    "list_files", "list_tree", "read_file", "search_code",
+    "show_diff", "run_tests",
+}
 
 
 class TestAnalystSubAgent:
@@ -117,21 +119,21 @@ class TestAnalystSubAgent:
                     if not isinstance(args, dict):
                         raise ValueError("工具参数必须是 JSON 对象")
 
-                    # 双层只读限制：工具白名单 + 参数白名单
+                    # 只读白名单；具体路径边界由 Workspace PathPolicy 执行。
                     if name not in READ_ONLY_TOOLS:
                         raise PermissionError(f"子 Agent 禁止调用 {name}")
 
-                    if name in {"list_files", "run_tests"} and args:
+                    if name in {"list_files", "show_diff"} and args:
                         raise ValueError(f"{name} 不接受参数")
 
+                    if name == "run_tests" and not set(args).issubset(
+                        {"suite"}
+                    ):
+                        raise ValueError("run_tests 参数不正确")
+
                     if name == "read_file":
-                        if (
-                            set(args) != {"path"}
-                            or args["path"] not in ALLOWED_FILES
-                        ):
-                            raise PermissionError(
-                                "子 Agent 只能读取 calc.py 和 test_calc.py"
-                            )
+                        if not isinstance(args.get("path"), str):
+                            raise ValueError("read_file 需要 path")
 
                     if tool_count >= self.max_tool_calls:
                         raise RuntimeError("子 Agent 工具调用次数超限")

@@ -1,4 +1,5 @@
 """RepoMedic 项目配置：路径、执行上限和 System Prompt。"""
+import os
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -13,8 +14,14 @@ SUBAGENT_MAX_TOOL_CALLS = 8
 SUBAGENT_REQUEST_TIMEOUT = 20.0
 MCP_REMOTE_TOOLS = frozenset({"list_files", "read_file", "run_tests"})
 
+# 默认代码修复模式不暴露 PPT 工具，也不注入 PPT 指令。
+ENABLE_PPT = os.getenv("REPOMEDIC_ENABLE_PPT", "0").lower() in {
+    "1", "true", "yes", "on",
+}
+CODE_SKILL_ALLOWLIST = frozenset({"repo-debug"})
+
 SYSTEM_PROMPT = (
-    "你是学习助手Agent。"
+    "你是 RepoMedic 代码诊断与修复 Agent。"
     "分析代码时必须根据工具读取的真实文件与测试结果判断，不要猜测。"
     "你可以使用 list_files、read_file、run_tests；"
     "只有提供 write_file 工具时才允许修改，绝不能修改测试文件。"
@@ -32,6 +39,26 @@ SYSTEM_PROMPT = (
     "子 Agent 的报告是分析建议，不代表代码已经修复。"
     "只有 Python Verification Controller 的真实测试结果"
     "才能作为修改成功的最终证据。"
+)
+
+WORKSPACE_SYSTEM_PROMPT = (
+    "当前任务运行在独立 Git Worktree 中，用户原始工作区不可直接修改。"
+    "先使用 list_tree、search_code、read_file 探索仓库；"
+    "修复必须使用 apply_patch 提交多文件 Unified Diff，"
+    "不要使用 write_file。"
+    "绝不能修改测试文件、conftest.py、pytest.ini、pyproject.toml、"
+    "requirements 或其他受保护验证配置。"
+    "PatchSet 应用后由 Runtime 自动执行目标测试和回归测试；"
+    "目标测试通过不等于回归测试通过。"
+    "如果 Baseline Reproduction Gate 未通过，不得开始修改。"
+    "只有 Runtime 的结构化证据可以证明修复成功。"
+    "可以使用 locate_bug、search_symbols、read_symbol、"
+    "find_references、get_dependencies 进行仓库级定位；"
+    "检索结果是线索和可疑度排序，不是根因证明，"
+    "仍需用真实代码、测试日志和 Graph 路径验证。"
+)
+
+PPT_SYSTEM_PROMPT = (
     "你还支持 PowerPoint 演示文稿创建任务。"
     "用户请求生成 PPT 时，应使用 ppt-generator Skill。"
     "可以调用 inspect_ppt_template 检查模板。"

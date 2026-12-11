@@ -151,6 +151,10 @@ class TokenStats:
 
 
 _MICRO_MARKER = ("\n…[Micro Compact 已精简旧工具输出，原文仍保留在 Session]…\n")
+_EMERGENCY_MARKER = (
+    "\n…[Context 已截断超大工具输出以满足本轮预算；"
+    "原文仍保留在 Session]…\n"
+)
 
 
 class ContextCompressor:
@@ -653,6 +657,81 @@ class ContextCompressor:
 
         return self._micro_compact(context, frozenset(anchors))
 
+    def _trim_tool_outputs_for_budget(
+        self,
+        messages: list[dict],
+        limit: int,
+    ) -> tuple[list[dict], int, int]:
+        """在 Selector 预算检查前裁剪超大工具输出。
+
+        只替换 tool 消息的 content，不删除消息、不改变 assistant.tool_calls
+        与 tool_call_id，因此 Function Calling 消息结构保持完整。原始完整
+        输出仍保存在 Session 文件中。
+        """
+        result = list(messages)
+        trimmed = 0
+        saved = 0
+
+        for index, message in enumerate(result):
+            if message.get("role") != "tool":
+                continue
+            content = message.get("content")
+            if not isinstance(content, str) or len(content) <= limit:
+                continue
+
+            if limit <= 0:
+                compacted = _EMERGENCY_MARKER
+            else:
+                head = limit // 2
+                tail = limit - head
+                compacted = (
+                    content[:head] + _EMERGENCY_MARKER + content[-tail:]
+                )
+
+            result[index] = {**message, "content": compacted}
+            trimmed += 1
+            saved += len(content) - len(compacted)
+
+        return result, trimmed, saved
+
+    def _fit_messages_for_selector(
+        self,
+        messages: list[dict],
+    ) -> list[dict]:
+        """让 Selector 在预算内工作，同时保留所有 tool 配对。
+
+        Micro Compact 原本只处理进入候选上下文后的旧工具输出；如果
+        当前轮本身已经超过 Selector 预算，它还没有机会运行。这里先用
+        逐级裁剪保证当前轮可以被选择，再交给原 Selector。
+        """
+        try:
+            self.selector.build(messages)
+            return messages
+        except Exception as original:
+            for limit in (8000, 4000, 2000, 1000, 500, 250, 100, 0):
+                candidate, trimmed, saved = (
+                    self._trim_tool_outputs_for_budget(messages, limit)
+                )
+                if not trimmed:
+                    continue
+                try:
+                    self.selector.build(candidate)
+                except Exception:
+                    continue
+
+                print(
+                    "[Compression] 当前轮工具输出超预算，"
+                    f"紧急裁剪 {trimmed} 条，节省约 {saved} 字符；"
+                    "原始输出仍保留在 Session"
+                )
+                return candidate
+
+            raise ContextBudgetError(
+                "无法从完整 Session 构建基础上下文："
+                "当前轮在裁剪工具输出后仍超过上下文预算；"
+                "请缩小任务或拆分工具调用"
+            ) from original
+
     def _build_context(
         self,
         session_id: str,
@@ -661,9 +740,12 @@ class ContextCompressor:
         model: str,
     ) -> list[dict]:
 
-        # 1. 使用原 ContextManager 选择最近的完整轮次
+        # 1. 使用原 ContextManager 选择最近的完整轮次。
+        #    先处理“当前轮单个工具输出就超预算”的情况，否则 Selector
+        #    会在 Micro Compact 之前直接抛错。
+        selector_messages = self._fit_messages_for_selector(messages)
         try:
-            recent = self.selector.build(messages)
+            recent = self.selector.build(selector_messages)
         except Exception as exc:
             raise ContextBudgetError(
                 f"无法从完整 Session 构建基础上下文：{exc}"
@@ -1009,7 +1091,9 @@ class ContextCompressor:
         """
 
         try:
-            recent = self.selector.build(messages)
+            recent = self.selector.build(
+                self._fit_messages_for_selector(messages)
+            )
         except Exception as exc:
             raise ContextBudgetError(
                 "压缩失败，且无法从完整 Session 重建上下文："

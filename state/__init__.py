@@ -1,4 +1,11 @@
-from .models import AgentState, RunStatus, ToolStatus
+from .models import (
+    AgentState,
+    FailureKind,
+    RecoveryDecision,
+    RunOutcome,
+    RunStatus,
+    ToolStatus,
+)
 from .journal import ToolPhase, ToolRecord
 from .recovery import (
     RecoveryAction,
@@ -16,9 +23,14 @@ from .approval import ApprovalError
 from .store import StateConflict, SQLiteStateStore
 from .manager import StateManager
 from .checkpoint import BatchInspection, Checkpoint, CheckpointManager
+from .lease import LeaseKeeper, LeaseManager, RunLease, make_owner_id
+from .models import LeaseConflict, LeaseLost
 
 __all__ = [
     "AgentState",
+    "FailureKind",
+    "RecoveryDecision",
+    "RunOutcome",
     "RunStatus",
     "ToolStatus",
     "ToolPhase",
@@ -38,4 +50,10 @@ __all__ = [
     "BatchInspection",
     "Checkpoint",
     "CheckpointManager",
+    "LeaseConflict",
+    "LeaseKeeper",
+    "LeaseLost",
+    "LeaseManager",
+    "RunLease",
+    "make_owner_id",
 ]

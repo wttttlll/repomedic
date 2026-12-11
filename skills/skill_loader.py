@@ -70,24 +70,43 @@ def _read_header(path: Path) -> tuple[str, str]:
 
 
 class SkillLoader:
-    def __init__(self, root: Path):
+    def __init__(
+        self,
+        root: Path,
+        *,
+        allowlist: frozenset[str] | None = None,
+    ):
         self.root = Path(root).resolve()
+        self.allowlist = allowlist
+        self.errors: list[tuple[Path, str]] = []
 
     def discover(self) -> list[SkillInfo]:
-        """扫描本地 Skills，只读取元数据。"""
+        """扫描本地 Skills，只读取元数据。
+
+        单个损坏/过大的 Skill 不会阻断整个 Agent；错误记录在
+        `self.errors`，其余合法 Skill 继续可用。
+        """
 
         if not self.root.is_dir():
             return []
         result: list[SkillInfo] = []
+        self.errors = []
         for folder in sorted(self.root.iterdir()):
             if not folder.is_dir() or folder.is_symlink():
                 continue
             path = folder / "SKILL.md"
             if not path.is_file() or path.is_symlink():
                 continue
-            if not path.resolve().is_relative_to(self.root):
+            try:
+                if not path.resolve().is_relative_to(self.root):
+                    continue
+                name, description = _read_header(path)
+            except (OSError, ValueError) as exc:
+                self.errors.append((path, str(exc)))
+                print(f"[Skill] 跳过不可用 Skill {path}: {exc}")
                 continue
-            name, description = _read_header(path)
+            if self.allowlist is not None and name not in self.allowlist:
+                continue
             result.append(SkillInfo(name, description, path))
 
         return result

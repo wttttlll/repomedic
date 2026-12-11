@@ -1,0 +1,42 @@
+.................................s.................................... [ 34%]
+..s.......FF............................................... [ 64%]
+................s....................................................... [100%]
+================================== FAILURES ===================================
+_____________________ MCPV2Tests.test_shared_runner_fail ______________________
+
+self = <test_mcp_v2.MCPV2Tests testMethod=test_shared_runner_fail>
+
+    @pytest.mark.docker
+    def test_shared_runner_fail(self):
+        (self.repo / "calc.py").write_text(
+            "def add(a, b):\n    return a - b\n", encoding="utf-8",
+        )
+        result = run_unittest(self.repo)
+        self.assertFalse(result["passed"])
+>       self.assertEqual(result["status"], "FAIL")
+E       AssertionError: 'ERROR' != 'FAIL'
+E       - ERROR
+E       + FAIL
+
+tests\test_mcp_v2.py:66: AssertionError
+_____________________ MCPV2Tests.test_shared_runner_pass ______________________
+
+self = <test_mcp_v2.MCPV2Tests testMethod=test_shared_runner_pass>
+
+    @pytest.mark.docker
+    def test_shared_runner_pass(self):
+        result = run_unittest(self.repo)
+>       self.assertTrue(result["passed"], result)
+E       AssertionError: False is not true : {'status': 'ERROR', 'passed': False, 'returncode': 1, 'test_count': 0, 'output': '未获得 unittest 测试汇总（容器或测试环境可能未启动）。\nfailed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\n'}
+
+tests\test_mcp_v2.py:55: AssertionError
+============================== warnings summary ===============================
+subagents\test_analyst.py:14
+  C:\Users\20866\Desktop\Agent\repomedic\repomedic\subagents\test_analyst.py:14: PytestCollectionWarning: cannot collect test class 'TestAnalystSubAgent' because it has a __init__ constructor (from: tests/test_subagent.py)
+    class TestAnalystSubAgent:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_mcp_v2.py::MCPV2Tests::test_shared_runner_fail - AssertionE...
+FAILED tests/test_mcp_v2.py::MCPV2Tests::test_shared_runner_pass - AssertionE...
+2 failed, 196 passed, 3 skipped, 1 warning, 15 subtests passed in 55.68s

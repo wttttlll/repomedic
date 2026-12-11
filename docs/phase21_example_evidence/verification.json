@@ -1,0 +1,81 @@
+{
+  "verified": true,
+  "target": {
+    "status": "PASS",
+    "passed": true,
+    "exit_code": 0,
+    "test_ids": [
+      "tests/test_order::test_discount"
+    ],
+    "failed_test_ids": [],
+    "test_count": 1,
+    "duration_seconds": 1.419,
+    "command": [
+      "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--tb=short",
+      "--junitxml=C:\\Users\\20866\\AppData\\Local\\Temp\\repomedic-junit-g3a8kjc1\\result.xml",
+      "tests/test_order.py::test_discount"
+    ],
+    "environment": {
+      "executor": "local-subprocess",
+      "python": "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
+    },
+    "targets": [
+      "tests/test_order.py::test_discount"
+    ],
+    "output_tail": ".                                                                        [100%]\n1 passed in 0.12s\n"
+  },
+  "regression": {
+    "status": "PASS",
+    "passed": true,
+    "exit_code": 0,
+    "test_ids": [
+      "tests/test_regression::test_smoke"
+    ],
+    "failed_test_ids": [],
+    "test_count": 1,
+    "duration_seconds": 1.579,
+    "command": [
+      "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--tb=short",
+      "--junitxml=C:\\Users\\20866\\AppData\\Local\\Temp\\repomedic-junit-zwttjg28\\result.xml",
+      "tests/test_regression.py"
+    ],
+    "environment": {
+      "executor": "local-subprocess",
+      "python": "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
+    },
+    "targets": [
+      "tests/test_regression.py"
+    ],
+    "output_tail": ".                                                                        [100%]\n1 passed in 0.10s\n"
+  },
+  "hidden": null,
+  "integrity": {
+    "status": "PASS",
+    "changed": [],
+    "added": [],
+    "deleted": [],
+    "protected_file_count": 2
+  },
+  "failure_kind": null,
+  "message": "目标测试与回归测试通过，测试文件完整性未变化",
+  "target_ids_match": true,
+  "target_ids_before": [
+    "tests/test_order::test_discount"
+  ],
+  "target_ids_after": [
+    "tests/test_order::test_discount"
+  ],
+  "artifact_sha256": "ac7a4aec5cc41d7564e26b604dc9703151f6c4ee07082c7b24a9da95c14c59a0"
+}

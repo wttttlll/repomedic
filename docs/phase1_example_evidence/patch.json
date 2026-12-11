@@ -1,0 +1,14 @@
+{
+  "patch_id": "0195fc5f9c99d846",
+  "run_id": "833a0ea0-b1d0-4f75-beff-a7b28650a9bd",
+  "base_revision": "HEAD",
+  "base_commit": "ed8734fcd7519e002be4ea7b3ffe9b2bb9748e76",
+  "patch_sha256": "0195fc5f9c99d846be01df1e747df1d30f01a2c8f4f4bd8aeb6155e1d1208845",
+  "files": [
+    "calculator.py",
+    "service.py"
+  ],
+  "created_at": "2026-12-06T08:06:22.651568+00:00",
+  "artifact_sha256": "2f7a2b0e2ecd899276226f3b9004899a77401b8863ce56502118e2fb713c8c62",
+  "actual_diff_bytes": 453
+}

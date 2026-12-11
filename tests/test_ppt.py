@@ -1,6 +1,10 @@
 
 from pathlib import Path
 
+import pytest
+
+pytest.importorskip("pptx")
+
 from pptx import Presentation
 from integrations.ppt.generator import generate_presentation
 

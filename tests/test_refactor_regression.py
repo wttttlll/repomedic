@@ -11,6 +11,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import agent
+from state import SQLiteStateStore, StateManager
 
 
 WRONG = "def add(a, b):\n    return a - b\n"
@@ -87,9 +88,17 @@ class RefactorRegressionTests(unittest.TestCase):
         for obj, attr, value in (
             (agent, "ROOT", self.root),
             (agent, "BASE", self.base),
+            (
+                agent,
+                "STATE_MANAGER",
+                StateManager(
+                    SQLiteStateStore(self.base / "state.db")
+                ),
+            ),
             (agent.COMPRESSOR,
              "build", lambda **kwargs: kwargs["messages"]),
-            (agent.SKILL_LOADER, "select", lambda task: None),
+            (agent.SKILL_LOADER,
+             "format_skill_catalog", lambda: ""),
         ):
             p = patch.object(obj, attr, value)
             p.start()

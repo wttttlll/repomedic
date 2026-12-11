@@ -1,7 +1,30 @@
+import fnmatch
 from contextlib import contextmanager
+from pathlib import PurePosixPath
 
 class HookDenied(PermissionError):
     """工具调用被 Hook拒绝。"""
+
+
+_PROTECTED_BASENAMES = {
+    "conftest.py", "pytest.ini", "tox.ini", "noxfile.py",
+    "setup.cfg", "pyproject.toml",
+}
+
+
+def _looks_protected(path: str) -> bool:
+    """Hook 层的最小防线；最终边界由 Workspace PathPolicy 强制。"""
+    value = str(path).replace("\\", "/").strip("/")
+    parts = PurePosixPath(value).parts
+    if any(part in {"tests", "test", "testing"} for part in parts):
+        return True
+    name = parts[-1] if parts else ""
+    if name in _PROTECTED_BASENAMES:
+        return True
+    return fnmatch.fnmatch(name, "test_*.py") or fnmatch.fnmatch(
+        name, "*_test.py"
+    ) or fnmatch.fnmatch(name, "requirements*.txt")
+
 
 class HookManager:
     def __init__(self, logger=print):
@@ -10,14 +33,27 @@ class HookManager:
     def pre_tool_use(self, name, arguments, *, allow_write):
         """工具执行前：检查权限。"""
 
-        if name == "write_file":
+        if name in {"write_file", "apply_patch"}:
             if not allow_write:
-                self.logger("[PreToolUse] write_file: DENY")
+                self.logger(f"[PreToolUse] {name}: DENY")
                 raise HookDenied("当前会话未授权写入")
 
-            if arguments.get("path") != "calc.py":
+        if name == "write_file":
+            # 旧兼容模式的路径约束最终由 Workspace PathPolicy/工具层执行；
+            # 这里保留最小防线，避免明显测试文件进入执行层。
+            path = arguments.get("path")
+            if not isinstance(path, str):
                 self.logger("[PreToolUse] write_file: DENY")
-                raise HookDenied("只允许修改 calc.py")
+                raise HookDenied("write_file 缺少有效 path")
+            if _looks_protected(path):
+                self.logger("[PreToolUse] write_file: DENY")
+                raise HookDenied("只允许修改非受保护源码文件")
+
+        if name == "apply_patch":
+            diff = arguments.get("diff")
+            if not isinstance(diff, str) or not diff.strip():
+                self.logger("[PreToolUse] apply_patch: DENY")
+                raise HookDenied("apply_patch 缺少有效 diff")
 
         if name == "generate_ppt":
             if not allow_write:

@@ -7,10 +7,21 @@ import shutil
 import uuid
 from pathlib import Path
 from typing import Callable
-from integrations.ppt.generator import (
-    inspect_template,
-    generate_presentation,
-)
+
+
+def _load_ppt_generator():
+    """延迟导入可选 PPT 插件，核心代码不依赖 python-pptx/Pillow。"""
+    try:
+        from integrations.ppt.generator import (
+            generate_presentation,
+            inspect_template,
+        )
+    except ImportError as exc:
+        raise ValueError(
+            "PPT 功能未安装；请使用 pip install 'repomedic[ppt]'"
+        ) from exc
+    return inspect_template, generate_presentation
+
 
 def run_tool(
     name: str,
@@ -26,6 +37,7 @@ def run_tool(
     if name == "inspect_ppt_template":
         if not set(args).issubset({"template"}):
             raise ValueError("模板检查参数不正确")
+        inspect_template, _ = _load_ppt_generator()
         result = inspect_template(base,template=args.get("template"),)
 
         return json.dumps(result, ensure_ascii=False)
@@ -33,37 +45,53 @@ def run_tool(
         if args:
             raise ValueError("list_files 不接受参数")
         if not root.is_dir():
-            raise ValueError("demo_repo 目录不存在")
+            raise ValueError("工作区目录不存在")
+        from workspace.paths import PathPolicy
+        policy = PathPolicy(root)
         return json.dumps(
             sorted(
                 p.name + ("/" if p.is_dir() else "")
                 for p in root.iterdir()
                 if not p.is_symlink()
+                and not policy.is_ignored(p.name)
+                and not policy.is_secret(p.name)
             ),
             ensure_ascii=False,
         )
 
     if name == "read_file":
-        if set(args) != {"path"} or not isinstance(args["path"], str):
+        if not set(args).issubset({"path", "start_line", "end_line"}):
+            raise ValueError("read_file 参数不正确")
+        if not isinstance(args.get("path"), str):
             raise ValueError("read_file 需要字符串参数 path")
-        relative = Path(args["path"])
-        if relative.is_absolute():
-            raise ValueError("不能使用绝对路径")
-        target = (root / relative).resolve()
-        if not target.is_relative_to(root.resolve()):
-            raise ValueError("禁止读取 demo_repo 外部的文件")
+        from workspace.paths import PathPolicy
+        policy = PathPolicy(root)
+        target = policy.resolve_read(args["path"])
         if not target.is_file():
             raise ValueError("文件不存在")
-        if target.stat().st_size > max_file_bytes:
-            raise ValueError("文件超过 32 KiB")
         try:
-            return target.read_text(encoding="utf-8")
+            text = target.read_text(encoding="utf-8")
         except UnicodeDecodeError as exc:
             raise ValueError("仅支持 UTF-8 文本文件") from exc
+        lines = text.splitlines()
+        start = int(args.get("start_line", 1))
+        end = int(args.get("end_line", start + 499))
+        end = min(end, len(lines), start + 499)
+        return json.dumps({
+            "path": policy.relative(target),
+            "start_line": start,
+            "end_line": end,
+            "total_lines": len(lines),
+            "content": "\n".join(lines[start - 1:end]),
+            "truncated": end < len(lines),
+            "next_start_line": end + 1 if end < len(lines) else None,
+        }, ensure_ascii=False)
 
     if name == "run_tests":
-        if args:
-            raise ValueError("run_tests 不接受参数")
+        if not set(args).issubset({"suite"}):
+            raise ValueError("run_tests 参数不正确")
+        if args.get("suite", "target") != "target":
+            raise ValueError("兼容模式没有配置 regression 测试")
         return json.dumps(execute_tests(), ensure_ascii=False)
 
     if name == "write_file":
@@ -73,25 +101,30 @@ def run_tool(
             raise ValueError("write_file 参数不完整")
         path = args["path"]
         content = args["content"]
-        # 多一层本地兜底：不能仅依赖 Hook 阻止测试文件修改。
-        if path != "calc.py":
-            raise PermissionError("只允许修改 calc.py")
+        from workspace.paths import PathPolicy, WorkspacePathError
+        policy = PathPolicy(root)
+        try:
+            target = policy.resolve_write(path)
+        except WorkspacePathError as exc:
+            text = str(exc)
+            if "受保护" in text or "敏感" in text:
+                raise PermissionError(text) from exc
+            raise
         if not isinstance(content, str):
             raise ValueError("content 必须是字符串")
         data = content.encode("utf-8")
         if len(data) > max_file_bytes:
             raise ValueError("文件内容超过限制")
-
-        target = root / "calc.py"
         if target.is_symlink() or not target.is_file():
             raise ValueError("目标必须是存在的普通文件")
 
         backup_dir = base / "data" / "backups"
         backup_dir.mkdir(parents=True, exist_ok=True)
-        backup = backup_dir / f"calc_{uuid.uuid4().hex}.bak"
+        safe_name = target.name.replace("/", "_")
+        backup = backup_dir / f"{safe_name}_{uuid.uuid4().hex}.bak"
         shutil.copy2(target, backup)
 
-        temp = root / f".calc_{uuid.uuid4().hex}.tmp"
+        temp = root / f".write_{uuid.uuid4().hex}.tmp"
         try:
             temp.write_bytes(data)
             os.replace(temp, target)
@@ -127,6 +160,7 @@ def run_tool(
         if not isinstance(args["slides"], list):
             raise ValueError("slides 必须是数组")
 
+        _, generate_presentation = _load_ppt_generator()
         result = generate_presentation(
             base,
             filename=args["filename"],

@@ -28,36 +28,56 @@ class SkillLoaderTests(unittest.TestCase):
         self.assertEqual(infos[0].name, "repo-debug")
         self.assertIn("Python code", infos[0].description)
 
-    def test_keyword_activates_repo_debug(self):
-        skill = self.loader.select("\u4fee\u4e00\u4e0bbug")
-        self.assertIsNotNone(skill)
+    def test_explicit_load_by_name(self):
+        skill = self.loader.load_by_name("repo-debug")
+        self.assertEqual(skill.name, "repo-debug")
         self.assertIn("run tests", skill.instructions)
 
-    def test_explicit_activation(self):
-        skill = self.loader.select("@repo-debug inspect calc.py")
-        self.assertEqual(skill.name, "repo-debug")
+    def test_catalog_only_advertises_allowlisted_skill(self):
+        other = self.skills / "other-skill"
+        other.mkdir()
+        (other / "SKILL.md").write_text(
+            "---\nname: other-skill\ndescription: Unrelated\n---\nHello\n",
+            encoding="utf-8",
+        )
+        loader = SkillLoader(
+            self.skills,
+            allowlist=frozenset({"repo-debug"}),
+        )
+        catalog = loader.format_skill_catalog()
+        self.assertIn("repo-debug", catalog)
+        self.assertNotIn("other-skill", catalog)
+        with self.assertRaises(ValueError):
+            loader.load_by_name("other-skill")
 
-    def test_irrelevant_task_does_not_activate_skill(self):
-        self.assertIsNone(self.loader.select("What time is it?"))
-
-    def test_invalid_name_or_directory_is_rejected(self):
+    def test_invalid_skill_is_skipped_without_blocking_others(self):
+        other = self.skills / "good-skill"
+        other.mkdir()
+        (other / "SKILL.md").write_text(
+            "---\nname: good-skill\ndescription: Still usable\n---\nOK\n",
+            encoding="utf-8",
+        )
         self.file.write_text(
             "---\nname: other\ndescription: Demo\n---\nHello\n",
             encoding="utf-8",
         )
-        with self.assertRaises(ValueError):
-            self.loader.discover()
+        infos = self.loader.discover()
+        self.assertEqual([info.name for info in infos], ["good-skill"])
+        self.assertEqual(len(self.loader.errors), 1)
 
-    def test_oversized_skill_is_rejected(self):
+    def test_oversized_skill_is_rejected_when_loaded(self):
+        info = self.loader.discover()[0]
         self.file.write_text(
             "---\nname: repo-debug\ndescription: A debug skill\n---\n"
             + ("A" * 34000), encoding="utf-8",
         )
         with self.assertRaises(ValueError):
-            self.loader.select("@repo-debug")
+            self.loader.load(info)
 
     def test_context_is_guidance_not_tool_grant(self):
-        result = format_skill_context(self.loader.select("@repo-debug"))
+        result = format_skill_context(
+            self.loader.load_by_name("repo-debug")
+        )
         self.assertIn("不授予写入权限", result)
         self.assertIn("Python 运行时强制执行所有安全规则", result)
         self.assertIn("# Debug workflow", result)

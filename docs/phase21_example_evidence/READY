@@ -1,0 +1,56 @@
+{
+  "run_id": "run-finalize",
+  "manifest_sha256": "d79a3694ba0a21634e6ea7c3878d2c8ae88ad7ad315a28cee81eb1dd0b92d07c",
+  "base_commit": "c025eea8f6b1457935067a9f7a32078519a0bbd6",
+  "patch_sha256": "ac7a4aec5cc41d7564e26b604dc9703151f6c4ee07082c7b24a9da95c14c59a0",
+  "files": {
+    "manifest.json": {
+      "size": 4891,
+      "sha256": "d79a3694ba0a21634e6ea7c3878d2c8ae88ad7ad315a28cee81eb1dd0b92d07c"
+    },
+    "report.md": {
+      "size": 609,
+      "sha256": "98aa7fb5a6ee5154bfb97693e42b5539429b9b3662fffd21c524cbbb73989075"
+    },
+    "trajectory.jsonl": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline.json": {
+      "size": 2652,
+      "sha256": "f6f444c970c9f3b8587f499fcc151e069165aa8c1a9ea51d97526239e3569ae9"
+    },
+    "baseline.log": {
+      "size": 664,
+      "sha256": "ba614d3ed106f5acd34b9ca77e15a5ff1df569214bf5b81ecbd33d2cbd4ced78"
+    },
+    "patch.diff": {
+      "size": 454,
+      "sha256": "ac7a4aec5cc41d7564e26b604dc9703151f6c4ee07082c7b24a9da95c14c59a0"
+    },
+    "patch.json": {
+      "size": 463,
+      "sha256": "aab9744030cdaeee1083e31493e5fc8fda8e1fe57d230f32692af7a5ca8396f9"
+    },
+    "target_tests.json": {
+      "size": 845,
+      "sha256": "836621d7a02cce171f9afc6fcf35f8ca27c3656e9633a7fe475c18b4c8d159aa"
+    },
+    "target_tests.log": {
+      "size": 98,
+      "sha256": "3be6ffcaecf85b5bd3eef3693ab214b0e7c9eb4e36d117fcf1825652de5eb298"
+    },
+    "regression_tests.json": {
+      "size": 827,
+      "sha256": "4dbfe6ac6351dd69ab8396200773168f56970302ae9de5d6baaf4ed6c1b300c0"
+    },
+    "regression_tests.log": {
+      "size": 98,
+      "sha256": "4e8b6c5a89da44bf05d17100903172be04033067c113a6831bdfafbd42b7da52"
+    },
+    "integrity.json": {
+      "size": 100,
+      "sha256": "4d5de2f7587e4ce10afcedc60784d566d17c6aa7063c890d98385b8dd89f3b50"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 0,
+  "test_ids": [
+    "tests/test_regression::test_regression_smoke"
+  ],
+  "test_count": 1,
+  "duration_seconds": 1.393,
+  "command": [
+    "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--tb=short",
+    "--junitxml=C:\\Users\\20866\\AppData\\Local\\Temp\\repomedic-junit-p7o0gr5e\\result.xml",
+    "tests/test_regression.py"
+  ],
+  "environment": {
+    "executor": "local-subprocess",
+    "python": "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
+  },
+  "targets": [
+    "tests/test_regression.py"
+  ],
+  "output_tail": ".                                                                        [100%]\n1 passed in 0.10s\n"
+}

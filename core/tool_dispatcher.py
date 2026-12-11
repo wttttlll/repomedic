@@ -25,6 +25,9 @@ class ToolDispatcher:
         subagent_max_steps: int,
         subagent_max_tool_calls: int,
         subagent_request_timeout: float,
+        workspace_tools: Callable | None = None,
+        patch_apply: Callable | None = None,
+        index_tools: Callable | None = None,
     ) -> None:
         self.hooks = hooks
         self.repair = repair
@@ -39,17 +42,33 @@ class ToolDispatcher:
         self.subagent_max_steps = subagent_max_steps
         self.subagent_max_tool_calls = subagent_max_tool_calls
         self.subagent_request_timeout = subagent_request_timeout
+        self.workspace_tools = workspace_tools
+        self.patch_apply = patch_apply
+        self.index_tools = index_tools
         self.delegation_count = 0
 
     def subagent_executor(self, name: str, args: dict):
         """独立的只读执行入口，不能继承主 Agent 的 allow_write。"""
-        readonly_tools = {"list_files", "read_file", "run_tests"}
+        readonly_tools = {
+            "list_files", "list_tree", "read_file", "search_code",
+            "show_diff", "run_tests", "search_symbols", "read_symbol",
+            "find_references", "get_dependencies",
+        }
         if name not in readonly_tools:
             raise PermissionError(f"子 Agent 禁止调用 {name}")
 
         with self.hooks.guard(name, args, allow_write=False):
             if self.mcp_executor is not None and name in self.mcp_remote_tools:
                 return self.mcp_executor(name, args)
+            if self.index_tools is not None and name in {
+                "search_symbols", "read_symbol", "find_references",
+                "get_dependencies",
+            }:
+                return self.index_tools(name, args)
+            if self.workspace_tools is not None:
+                return self.workspace_tools(
+                    name, args, allow_write=False
+                )
             return self.run_tool(name, args, allow_write=False)
 
     def _delegate(self, args: dict):
@@ -96,11 +115,34 @@ class ToolDispatcher:
             raise ValueError("工具参数必须是 JSON 对象")
 
         with self.hooks.guard(name, args, allow_write=allow_write):
+            if name == "apply_patch":
+                if self.patch_apply is None:
+                    raise PermissionError("当前 Run 未启用 PatchSet 模式")
+                if not allow_write:
+                    raise PermissionError("PatchSet 需要写入授权")
+                diff = args.get("diff")
+                if not isinstance(diff, str) or not diff.strip():
+                    raise ValueError("apply_patch 需要非空 diff")
+                return self.patch_apply(diff)
+
             if name == "write_file":
+                if self.patch_apply is not None:
+                    raise PermissionError(
+                        "PatchSet 模式禁止单文件 write_file"
+                    )
                 self.repair.before_write(self.root)
 
             if name == "delegate_test_analysis":
                 return self._delegate(args)
             if self.mcp_executor is not None and name in self.mcp_remote_tools:
                 return self.mcp_executor(name, args)
+            if self.index_tools is not None and name in {
+                "search_symbols", "read_symbol", "find_references",
+                "get_dependencies", "locate_bug",
+            }:
+                return self.index_tools(name, args)
+            if self.workspace_tools is not None:
+                return self.workspace_tools(
+                    name, args, allow_write=allow_write
+                )
             return self.run_tool(name, args, allow_write=allow_write)

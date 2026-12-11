@@ -1,0 +1,166 @@
+{
+  "run_id": "833a0ea0-b1d0-4f75-beff-a7b28650a9bd",
+  "repository": "C:\\Users\\20866\\AppData\\Local\\Temp\\p1agent-bpszrn45\\repo",
+  "base_commit": "ed8734fcd7519e002be4ea7b3ffe9b2bb9748e76",
+  "base_revision": "HEAD",
+  "worktree": "C:\\Users\\20866\\AppData\\Local\\Temp\\p1agent-bpszrn45\\wt\\833a0ea0-b1d0-4f75-beff-a7b28650a9bd",
+  "patch_id": "0195fc5f9c99d846",
+  "patch_sha256": "2f7a2b0e2ecd899276226f3b9004899a77401b8863ce56502118e2fb713c8c62",
+  "input_patch_sha256": "0195fc5f9c99d846be01df1e747df1d30f01a2c8f4f4bd8aeb6155e1d1208845",
+  "files": [
+    "calculator.py",
+    "service.py"
+  ],
+  "baseline": {
+    "ok": true,
+    "reproduced": true,
+    "target": {
+      "status": "FAIL",
+      "passed": false,
+      "exit_code": 1,
+      "test_ids": [
+        "tests/test_order::test_discount"
+      ],
+      "test_count": 1,
+      "duration_seconds": 1.558,
+      "command": [
+        "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short",
+        "--junitxml=C:\\Users\\20866\\AppData\\Local\\Temp\\repomedic-junit-fiig4tab\\result.xml",
+        "tests/test_order.py::test_discount"
+      ],
+      "environment": {
+        "executor": "local-subprocess",
+        "python": "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
+      },
+      "targets": [
+        "tests/test_order.py::test_discount"
+      ],
+      "output_tail": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________________ test_discount ________________________________\ntests\\test_order.py:4: in test_discount\n    assert order_total(100) == 90\nE   assert 101 == 90\nE    +  where 101 = order_total(100)\n=========================== short test summary info ===========================\nFAILED tests/test_order.py::test_discount - assert 101 == 90\n1 failed in 0.25s\n"
+    },
+    "regression": {
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 0,
+      "test_ids": [
+        "tests/test_regression::test_regression_smoke"
+      ],
+      "test_count": 1,
+      "duration_seconds": 1.429,
+      "command": [
+        "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short",
+        "--junitxml=C:\\Users\\20866\\AppData\\Local\\Temp\\repomedic-junit-1labq74_\\result.xml",
+        "tests/test_regression.py"
+      ],
+      "environment": {
+        "executor": "local-subprocess",
+        "python": "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
+      },
+      "targets": [
+        "tests/test_regression.py"
+      ],
+      "output_tail": ".                                                                        [100%]\n1 passed in 0.10s\n"
+    },
+    "integrity": {
+      "status": "PASS",
+      "changed": [],
+      "added": [],
+      "deleted": [],
+      "protected_file_count": 2
+    },
+    "failure_kind": null,
+    "message": "目标测试已复现失败",
+    "target_ids_before": [
+      "tests/test_order::test_discount"
+    ]
+  },
+  "target_tests": {
+    "status": "PASS",
+    "passed": true,
+    "exit_code": 0,
+    "test_ids": [
+      "tests/test_order::test_discount"
+    ],
+    "test_count": 1,
+    "duration_seconds": 1.395,
+    "command": [
+      "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--tb=short",
+      "--junitxml=C:\\Users\\20866\\AppData\\Local\\Temp\\repomedic-junit-n_ija_sl\\result.xml",
+      "tests/test_order.py::test_discount"
+    ],
+    "environment": {
+      "executor": "local-subprocess",
+      "python": "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
+    },
+    "targets": [
+      "tests/test_order.py::test_discount"
+    ],
+    "output_tail": ".                                                                        [100%]\n1 passed in 0.09s\n"
+  },
+  "regression_tests": {
+    "status": "PASS",
+    "passed": true,
+    "exit_code": 0,
+    "test_ids": [
+      "tests/test_regression::test_regression_smoke"
+    ],
+    "test_count": 1,
+    "duration_seconds": 1.393,
+    "command": [
+      "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--tb=short",
+      "--junitxml=C:\\Users\\20866\\AppData\\Local\\Temp\\repomedic-junit-p7o0gr5e\\result.xml",
+      "tests/test_regression.py"
+    ],
+    "environment": {
+      "executor": "local-subprocess",
+      "python": "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
+    },
+    "targets": [
+      "tests/test_regression.py"
+    ],
+    "output_tail": ".                                                                        [100%]\n1 passed in 0.10s\n"
+  },
+  "integrity": {
+    "status": "PASS",
+    "changed": [],
+    "added": [],
+    "deleted": [],
+    "protected_file_count": 2
+  },
+  "outcome": "repaired",
+  "failure_kind": "none",
+  "recovery_decision": "none",
+  "verification_level": "limited_trust",
+  "unverified": [
+    "pytest 与被测代码同进程运行，无法完全防止测试框架操纵",
+    "Docker 不可用时不会执行真实测试",
+    "根因解释由模型生成，需人工复核"
+  ],
+  "tool_calls": 1,
+  "duration_seconds": 6.343,
+  "rollback_state": "artifact_ready",
+  "generated_at": "2026-12-06T08:06:25.830282+00:00"
+}

@@ -1,0 +1,3465 @@
+{
+  "benchmark": "localization_v1",
+  "date": "2026-12-08",
+  "case_count": 20,
+  "environment": {
+    "python": "3.14.0",
+    "llm": "not used",
+    "docker": "not used",
+    "note": "fixtures are synthetic Python Git repositories; no LLM",
+    "weights": {
+      "lexical": 0.38,
+      "traceback": 0.3,
+      "graph": 0.15,
+      "test_reference": 0.1,
+      "exact_symbol": 0.07
+    }
+  },
+  "summary": {
+    "B0_keyword": {
+      "hit@1": 0.45,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "symbol_hit@5": 0.0,
+      "recall@10": 1.0,
+      "all_gold@10": 1.0,
+      "mrr_file": 0.6958,
+      "mrr_symbol": 0.0,
+      "avg_seconds": 0.0027,
+      "avg_evidence_chars": 0.0,
+      "avg_index_seconds": 0.2709,
+      "avg_incremental_seconds": 0.1782,
+      "avg_index_db_bytes": 97894.4,
+      "avg_symbols": 8.0,
+      "avg_edges": 8.8
+    },
+    "B1_bm25": {
+      "hit@1": 0.6,
+      "hit@5": 0.75,
+      "hit@10": 0.75,
+      "symbol_hit@5": 0.75,
+      "recall@10": 0.725,
+      "all_gold@10": 0.7,
+      "mrr_file": 0.675,
+      "mrr_symbol": 0.6167,
+      "avg_seconds": 0.2948,
+      "avg_evidence_chars": 97.8,
+      "avg_index_seconds": 0.2709,
+      "avg_incremental_seconds": 0.1782,
+      "avg_index_db_bytes": 97894.4,
+      "avg_symbols": 8.0,
+      "avg_edges": 8.8
+    },
+    "B2_bm25_stack": {
+      "hit@1": 0.5,
+      "hit@5": 0.75,
+      "hit@10": 0.75,
+      "symbol_hit@5": 0.75,
+      "recall@10": 0.725,
+      "all_gold@10": 0.7,
+      "mrr_file": 0.625,
+      "mrr_symbol": 0.5667,
+      "avg_seconds": 0.3781,
+      "avg_evidence_chars": 97.8,
+      "avg_index_seconds": 0.2709,
+      "avg_incremental_seconds": 0.1782,
+      "avg_index_db_bytes": 97894.4,
+      "avg_symbols": 8.0,
+      "avg_edges": 8.8
+    },
+    "B3_bm25_stack_graph": {
+      "hit@1": 0.5,
+      "hit@5": 0.9,
+      "hit@10": 0.9,
+      "symbol_hit@5": 0.9,
+      "recall@10": 0.9,
+      "all_gold@10": 0.9,
+      "mrr_file": 0.6917,
+      "mrr_symbol": 0.6,
+      "avg_seconds": 0.4223,
+      "avg_evidence_chars": 113.7,
+      "avg_index_seconds": 0.2709,
+      "avg_incremental_seconds": 0.1782,
+      "avg_index_db_bytes": 97894.4,
+      "avg_symbols": 8.0,
+      "avg_edges": 8.8
+    },
+    "B4_hybrid": {
+      "hit@1": 0.5,
+      "hit@5": 0.9,
+      "hit@10": 0.9,
+      "symbol_hit@5": 0.9,
+      "recall@10": 0.9,
+      "all_gold@10": 0.9,
+      "mrr_file": 0.6917,
+      "mrr_symbol": 0.5958,
+      "avg_seconds": 0.4581,
+      "avg_evidence_chars": 104.0,
+      "avg_index_seconds": 0.2709,
+      "avg_incremental_seconds": 0.1782,
+      "avg_index_db_bytes": 97894.4,
+      "avg_symbols": 8.0,
+      "avg_edges": 8.8
+    }
+  },
+  "project_scale_probe": {
+    "duration_seconds": 5.4679,
+    "files_scanned": 110,
+    "files_parsed": 110,
+    "files_skipped": 0,
+    "files_deleted": 0,
+    "symbols": 1250,
+    "edges": 3462,
+    "unresolved": 5681,
+    "database_bytes": 11763712,
+    "warnings": [],
+    "parse_errors": [],
+    "workspace_version": "51492034ebc62f0cd0bf48f73c3d5e7815e9f92e310edea92b6839f2d868bf6c"
+  },
+  "cases": [
+    {
+      "case": "single_arithmetic",
+      "family": "commerce",
+      "description": "apply_discount 返回原价，目标折扣 10%",
+      "gold_files": [
+        "calculator.py"
+      ],
+      "gold_symbols": [
+        "calculator.apply_discount"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.0982,
+      "incremental_seconds": 0.058,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.0891,
+        "files_scanned": 3,
+        "files_parsed": 3,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 7,
+        "unresolved": 0,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "3d24e87555e2bb0b938c0bb98c6a9335b5524413a1f9fccced237c1520475fbc"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0007,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.1033,
+          "evidence_chars": 99
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.1319,
+          "evidence_chars": 99
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.1451,
+          "evidence_chars": 99
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.1485,
+          "evidence_chars": 99
+        }
+      }
+    },
+    {
+      "case": "cross_function",
+      "family": "commerce",
+      "description": "order_total 多加 1，折扣函数本身正确",
+      "gold_files": [
+        "service.py"
+      ],
+      "gold_symbols": [
+        "service.order_total"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.5005,
+      "incremental_seconds": 0.171,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.4541,
+        "files_scanned": 3,
+        "files_parsed": 3,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 7,
+        "unresolved": 0,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "4c3504aa310b0ac231b127056ecff2b1356b9092a3505f1dd0d3f0b1d9055ac5"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.0,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0019,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.3193,
+          "evidence_chars": 60
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.4578,
+          "evidence_chars": 60
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.4391,
+          "evidence_chars": 109
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.5193,
+          "evidence_chars": 109
+        }
+      }
+    },
+    {
+      "case": "cross_file_root_symptom",
+      "family": "commerce",
+      "description": "异常出现在 calculator，错误参数来自 service",
+      "gold_files": [
+        "service.py"
+      ],
+      "gold_symbols": [
+        "service.ratio"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2374,
+      "incremental_seconds": 0.2138,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2063,
+        "files_scanned": 3,
+        "files_parsed": 3,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 7,
+        "unresolved": 0,
+        "database_bytes": 90112,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "1d00c92e371fb8e8ae5a2cf42db281110197250c5e8243ed7511ede4f21a82b2"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "calculator.py",
+            "service.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0012,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.ratio",
+            "calculator.divide"
+          ],
+          "seconds": 0.2902,
+          "evidence_chars": 101
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "calculator.py",
+            "service.py"
+          ],
+          "symbols": [
+            "calculator.divide",
+            "service.ratio"
+          ],
+          "seconds": 0.3767,
+          "evidence_chars": 101
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "calculator.py",
+            "service.py"
+          ],
+          "symbols": [
+            "calculator.divide",
+            "service.ratio"
+          ],
+          "seconds": 0.4632,
+          "evidence_chars": 101
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "calculator.py",
+            "service.py"
+          ],
+          "symbols": [
+            "calculator.divide",
+            "service.ratio"
+          ],
+          "seconds": 0.5384,
+          "evidence_chars": 101
+        }
+      }
+    },
+    {
+      "case": "wrong_argument",
+      "family": "commerce",
+      "description": "service 给单参数函数传入两个参数",
+      "gold_files": [
+        "service.py"
+      ],
+      "gold_symbols": [
+        "service.order_total"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.3048,
+      "incremental_seconds": 0.1788,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2716,
+        "files_scanned": 3,
+        "files_parsed": 3,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 7,
+        "unresolved": 0,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "45712e5f10366e68519dd60769444c2aef2d1706c43bc5c8a823157134722bc7"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.0,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0032,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.3336,
+          "evidence_chars": 109
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.4099,
+          "evidence_chars": 109
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.4702,
+          "evidence_chars": 109
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.4984,
+          "evidence_chars": 109
+        }
+      }
+    },
+    {
+      "case": "same_name_interference",
+      "family": "commerce",
+      "description": "两个模块有同名 apply_discount，stack 指向 a/calc.py",
+      "gold_files": [
+        "a/calc.py"
+      ],
+      "gold_symbols": [
+        "a.calc.apply_discount"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2838,
+      "incremental_seconds": 0.1929,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2654,
+        "files_scanned": 4,
+        "files_parsed": 4,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 8,
+        "edges": 8,
+        "unresolved": 0,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "b7e3e858f31783bd25494d1c599beb7c4d9894729c98d30d4f92a47a8ebcd05a"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "a/calc.py",
+            "b/calc.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0056,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "a/calc.py",
+            "b/calc.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "a.calc.apply_discount",
+            "b.calc.apply_discount"
+          ],
+          "seconds": 0.3437,
+          "evidence_chars": 148
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "a/calc.py",
+            "b/calc.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "a.calc.apply_discount",
+            "b.calc.apply_discount"
+          ],
+          "seconds": 0.5007,
+          "evidence_chars": 148
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "a/calc.py",
+            "b/calc.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "a.calc.apply_discount",
+            "b.calc.apply_discount"
+          ],
+          "seconds": 0.5293,
+          "evidence_chars": 148
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "a/calc.py",
+            "b/calc.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "a.calc.apply_discount",
+            "b.calc.apply_discount"
+          ],
+          "seconds": 0.5158,
+          "evidence_chars": 148
+        }
+      }
+    },
+    {
+      "case": "import_alias",
+      "family": "commerce",
+      "description": "通过 import alias 调用错误折扣函数",
+      "gold_files": [
+        "calculator.py"
+      ],
+      "gold_symbols": [
+        "calculator.apply_discount"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2114,
+      "incremental_seconds": 0.2188,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.189,
+        "files_scanned": 3,
+        "files_parsed": 3,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 7,
+        "unresolved": 0,
+        "database_bytes": 90112,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "93b929f77bbf3f028abbc7a0267fd7e7df99ab476e861b05cda8a3d8176043df"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0026,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.309,
+          "evidence_chars": 44
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.4155,
+          "evidence_chars": 44
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.3912,
+          "evidence_chars": 87
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.4675,
+          "evidence_chars": 87
+        }
+      }
+    },
+    {
+      "case": "inheritance_method",
+      "family": "commerce",
+      "description": "派生类方法覆盖错误",
+      "gold_files": [
+        "derived.py"
+      ],
+      "gold_symbols": [
+        "derived.Derived.label"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2283,
+      "incremental_seconds": 0.1871,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2042,
+        "files_scanned": 4,
+        "files_parsed": 4,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 10,
+        "edges": 12,
+        "unresolved": 0,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "400a791de0105696b330effc04f9e06f9b3310b47deada39c84fb488733fd968"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "derived.py",
+            "base.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0022,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "derived.py",
+            "service.py",
+            "base.py"
+          ],
+          "symbols": [
+            "derived.Derived.label",
+            "derived.Derived",
+            "service.label",
+            "base.Base.label",
+            "base.Base"
+          ],
+          "seconds": 0.3472,
+          "evidence_chars": 244
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "derived.py",
+            "service.py",
+            "base.py"
+          ],
+          "symbols": [
+            "derived.Derived.label",
+            "derived.Derived",
+            "service.label",
+            "base.Base.label",
+            "base.Base"
+          ],
+          "seconds": 0.4705,
+          "evidence_chars": 244
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.3333333333333333,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "derived.py",
+            "service.py",
+            "base.py"
+          ],
+          "symbols": [
+            "derived.Derived",
+            "service.label",
+            "derived.Derived.label",
+            "base.Base.label",
+            "base.Base"
+          ],
+          "seconds": 0.5336,
+          "evidence_chars": 244
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.25,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "derived.py",
+            "service.py",
+            "base.py"
+          ],
+          "symbols": [
+            "derived.Derived",
+            "service.label",
+            "base.Base",
+            "derived.Derived.label",
+            "base.Base.label"
+          ],
+          "seconds": 0.6077,
+          "evidence_chars": 159
+        }
+      }
+    },
+    {
+      "case": "symptom_frame",
+      "family": "commerce",
+      "description": "ZeroDivisionError 在 calculator，根因是 service 传 0",
+      "gold_files": [
+        "service.py"
+      ],
+      "gold_symbols": [
+        "service.ratio"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2893,
+      "incremental_seconds": 0.1667,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2333,
+        "files_scanned": 3,
+        "files_parsed": 3,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 7,
+        "unresolved": 0,
+        "database_bytes": 90112,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "65609038ce42afa441ff6fa5d18726dd9d8308396eb1b605586c4250c3b43c9c"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "calculator.py",
+            "service.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0028,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.ratio",
+            "calculator.divide"
+          ],
+          "seconds": 0.2933,
+          "evidence_chars": 101
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "calculator.py",
+            "service.py"
+          ],
+          "symbols": [
+            "calculator.divide",
+            "service.ratio"
+          ],
+          "seconds": 0.3877,
+          "evidence_chars": 101
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "calculator.py",
+            "service.py"
+          ],
+          "symbols": [
+            "calculator.divide",
+            "service.ratio"
+          ],
+          "seconds": 0.4619,
+          "evidence_chars": 101
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "calculator.py",
+            "service.py"
+          ],
+          "symbols": [
+            "calculator.divide",
+            "service.ratio"
+          ],
+          "seconds": 0.4643,
+          "evidence_chars": 101
+        }
+      }
+    },
+    {
+      "case": "missing_stack",
+      "family": "commerce",
+      "description": "只有描述没有堆栈：order_total 多加 1",
+      "gold_files": [
+        "service.py"
+      ],
+      "gold_symbols": [
+        "service.order_total"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2822,
+      "incremental_seconds": 0.1745,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2385,
+        "files_scanned": 3,
+        "files_parsed": 3,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 7,
+        "unresolved": 0,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "84e2a84aff4ef5a923623430a860915c249656aa2f21bb256d75d66883407e1d"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.0,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [],
+          "seconds": 0.002,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.3171,
+          "evidence_chars": 60
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.2943,
+          "evidence_chars": 60
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.2945,
+          "evidence_chars": 60
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.3647,
+          "evidence_chars": 109
+        }
+      }
+    },
+    {
+      "case": "large_noise",
+      "family": "commerce",
+      "description": "大量无关代码中的折扣 Bug",
+      "gold_files": [
+        "calculator.py"
+      ],
+      "gold_symbols": [
+        "calculator.apply_discount"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.4017,
+      "incremental_seconds": 0.2208,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.386,
+        "files_scanned": 13,
+        "files_parsed": 13,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 36,
+        "edges": 37,
+        "unresolved": 0,
+        "database_bytes": 139264,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "c90be5f828d662090894b8355c86df0a338cf192b9f739af721afa45ace7392a"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py",
+            "noise_0.py",
+            "noise_1.py",
+            "noise_2.py",
+            "noise_3.py",
+            "noise_4.py",
+            "noise_5.py",
+            "noise_6.py",
+            "noise_7.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0073,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.2959,
+          "evidence_chars": 56
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.3903,
+          "evidence_chars": 56
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.5194,
+          "evidence_chars": 99
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.516,
+          "evidence_chars": 99
+        }
+      }
+    },
+    {
+      "case": "test_prod_similar",
+      "family": "commerce",
+      "description": "测试文件名与生产模块名相似",
+      "gold_files": [
+        "service.py"
+      ],
+      "gold_symbols": [
+        "service.order_total"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2513,
+      "incremental_seconds": 0.1796,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2257,
+        "files_scanned": 2,
+        "files_parsed": 2,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 4,
+        "edges": 4,
+        "unresolved": 0,
+        "database_bytes": 90112,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "9fefcef4b8dfb4a9f184dd664b47efbd6ebba6ece580802b4187e597fa3c6463"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.0,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0014,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.3029,
+          "evidence_chars": 44
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.3472,
+          "evidence_chars": 44
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.428,
+          "evidence_chars": 44
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.4386,
+          "evidence_chars": 44
+        }
+      }
+    },
+    {
+      "case": "reverse_callers",
+      "family": "commerce",
+      "description": "helper 被多个调用者引用，Bug 在 helper",
+      "gold_files": [
+        "helper.py"
+      ],
+      "gold_symbols": [
+        "helper.normalize"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.3869,
+      "incremental_seconds": 0.1984,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.3701,
+        "files_scanned": 5,
+        "files_parsed": 5,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 10,
+        "edges": 13,
+        "unresolved": 0,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "a39aae9a4f14a13032d574f2a4bceddca7d7af1cf9ceb7829e0a414675329a88"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 0.25,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "a.py",
+            "b.py",
+            "helper.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0056,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "helper.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "helper.normalize"
+          ],
+          "seconds": 0.3407,
+          "evidence_chars": 95
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "helper.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "helper.normalize"
+          ],
+          "seconds": 0.4146,
+          "evidence_chars": 95
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 0.3333333333333333,
+            "mrr_symbol": 0.3333333333333333,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "a.py",
+            "helper.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "a.a_value",
+            "helper.normalize"
+          ],
+          "seconds": 0.5443,
+          "evidence_chars": 142
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 0.3333333333333333,
+            "mrr_symbol": 0.3333333333333333,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "a.py",
+            "helper.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "a.a_value",
+            "helper.normalize"
+          ],
+          "seconds": 0.5419,
+          "evidence_chars": 142
+        }
+      }
+    },
+    {
+      "case": "async_bug",
+      "family": "commerce",
+      "description": "异步函数返回值错误",
+      "gold_files": [
+        "service.py"
+      ],
+      "gold_symbols": [
+        "service.order_total"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.25,
+      "incremental_seconds": 0.1875,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2151,
+        "files_scanned": 3,
+        "files_parsed": 3,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 7,
+        "unresolved": 1,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "1f69d6591cf848262fb128ad1141f38c281aa91d3fffa5b081084ded1e37c4f4"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.0,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [],
+          "seconds": 0.004,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.3051,
+          "evidence_chars": 66
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.3801,
+          "evidence_chars": 66
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.4194,
+          "evidence_chars": 115
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.4851,
+          "evidence_chars": 115
+        }
+      }
+    },
+    {
+      "case": "nested_function",
+      "family": "commerce",
+      "description": "嵌套函数内部错误",
+      "gold_files": [
+        "service.py"
+      ],
+      "gold_symbols": [
+        "service.outer.inner"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2543,
+      "incremental_seconds": 0.1653,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2236,
+        "files_scanned": 2,
+        "files_parsed": 2,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 5,
+        "edges": 6,
+        "unresolved": 0,
+        "database_bytes": 90112,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "0ad7b1f4402a0b625b96531892d6f10b6bec36a91a98eccb14b2393485040ff2"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.0,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0016,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.5,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.outer",
+            "service.outer.inner"
+          ],
+          "seconds": 0.2972,
+          "evidence_chars": 134
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.5,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.outer",
+            "service.outer.inner"
+          ],
+          "seconds": 0.4347,
+          "evidence_chars": 134
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.5,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.outer",
+            "service.outer.inner"
+          ],
+          "seconds": 0.3802,
+          "evidence_chars": 134
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.5,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.outer",
+            "service.outer.inner"
+          ],
+          "seconds": 0.4594,
+          "evidence_chars": 88
+        }
+      }
+    },
+    {
+      "case": "relative_import",
+      "family": "commerce",
+      "description": "包内相对导入的折扣函数错误",
+      "gold_files": [
+        "pkg/calc.py"
+      ],
+      "gold_symbols": [
+        "pkg.calc.apply_discount"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2666,
+      "incremental_seconds": 0.1682,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2529,
+        "files_scanned": 4,
+        "files_parsed": 4,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 7,
+        "edges": 7,
+        "unresolved": 0,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "696777342a3cee219f82aac398b625e1c0c066c9bd33e1fbb0fd15450767e5f6"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 0.3333333333333333,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "pkg/service.py",
+            "pkg/__init__.py",
+            "pkg/calc.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0034,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "pkg/service.py"
+          ],
+          "symbols": [
+            "pkg.service.order_total"
+          ],
+          "seconds": 0.2837,
+          "evidence_chars": 56
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "pkg/service.py"
+          ],
+          "symbols": [
+            "pkg.service.order_total"
+          ],
+          "seconds": 0.3619,
+          "evidence_chars": 56
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "pkg/service.py",
+            "pkg/calc.py"
+          ],
+          "symbols": [
+            "pkg.service.order_total",
+            "pkg.calc.apply_discount"
+          ],
+          "seconds": 0.3836,
+          "evidence_chars": 99
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.5,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "pkg/service.py",
+            "pkg/calc.py"
+          ],
+          "symbols": [
+            "pkg.service.order_total",
+            "pkg.calc.apply_discount"
+          ],
+          "seconds": 0.4321,
+          "evidence_chars": 99
+        }
+      }
+    },
+    {
+      "case": "exception_name",
+      "family": "accounts",
+      "description": "解析函数抛出错误异常",
+      "gold_files": [
+        "parser.py"
+      ],
+      "gold_symbols": [
+        "parser.parse_amount"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2894,
+      "incremental_seconds": 0.1894,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2544,
+        "files_scanned": 3,
+        "files_parsed": 3,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 7,
+        "unresolved": 1,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "d90396623513de41f95e536ce9924123f36e9490dbbcd7452b42cc1756a2b56c"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.0,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "parser.py",
+            "service.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0025,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "parser.py",
+            "service.py"
+          ],
+          "symbols": [
+            "parser.parse_amount",
+            "service.order_total"
+          ],
+          "seconds": 0.2757,
+          "evidence_chars": 110
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "parser.py",
+            "service.py"
+          ],
+          "symbols": [
+            "parser.parse_amount",
+            "service.order_total"
+          ],
+          "seconds": 0.383,
+          "evidence_chars": 110
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "parser.py",
+            "service.py"
+          ],
+          "symbols": [
+            "parser.parse_amount",
+            "service.order_total"
+          ],
+          "seconds": 0.3812,
+          "evidence_chars": 110
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "parser.py",
+            "service.py"
+          ],
+          "symbols": [
+            "parser.parse_amount",
+            "service.order_total"
+          ],
+          "seconds": 0.4427,
+          "evidence_chars": 110
+        }
+      }
+    },
+    {
+      "case": "multi_file_bug",
+      "family": "library",
+      "description": "折扣与调用链都错误，必须同时修改两个文件",
+      "gold_files": [
+        "calculator.py",
+        "service.py"
+      ],
+      "gold_symbols": [
+        "calculator.apply_discount",
+        "service.order_total"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2071,
+      "incremental_seconds": 0.1775,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.1913,
+        "files_scanned": 3,
+        "files_parsed": 3,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 7,
+        "unresolved": 0,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "2585751177c252f21ad4b12b40edec7768a7e8d3dcf1f8cb26617e5689c52b67"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.0,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 0.5,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0016,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 0.5,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 0.5,
+            "all_gold@5": false,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 0.5,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.2688,
+          "evidence_chars": 60
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 0.5,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 0.5,
+            "all_gold@5": false,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 0.5,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.3755,
+          "evidence_chars": 60
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 0.5,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.4258,
+          "evidence_chars": 103
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 1.0,
+            "hit@1": true,
+            "symbol_hit@1": true,
+            "recall@1": 0.5,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [
+            "service.order_total",
+            "calculator.apply_discount"
+          ],
+          "seconds": 0.4262,
+          "evidence_chars": 103
+        }
+      }
+    },
+    {
+      "case": "class_method_self",
+      "family": "library",
+      "description": "类方法通过 self 调用错误方法",
+      "gold_files": [
+        "service.py"
+      ],
+      "gold_symbols": [
+        "service.Calculator.apply"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2173,
+      "incremental_seconds": 0.1623,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.1929,
+        "files_scanned": 2,
+        "files_parsed": 2,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 7,
+        "unresolved": 1,
+        "database_bytes": 90112,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "a167689f59a6056644a38dbd25a575a51d65d335d51421502e39fdf493a6dfe1"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.0,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0013,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.3333333333333333,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.Calculator.total",
+            "service.Calculator",
+            "service.Calculator.apply"
+          ],
+          "seconds": 0.3164,
+          "evidence_chars": 243
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.3333333333333333,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.Calculator.total",
+            "service.Calculator",
+            "service.Calculator.apply"
+          ],
+          "seconds": 0.3529,
+          "evidence_chars": 243
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.3333333333333333,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.Calculator",
+            "service.Calculator.total",
+            "service.Calculator.apply"
+          ],
+          "seconds": 0.4282,
+          "evidence_chars": 243
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 1.0,
+            "mrr_symbol": 0.3333333333333333,
+            "hit@1": true,
+            "symbol_hit@1": false,
+            "recall@1": 1.0,
+            "all_gold@1": true,
+            "hit@5": true,
+            "symbol_hit@5": true,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": true,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.Calculator",
+            "service.Calculator.total",
+            "service.Calculator.apply"
+          ],
+          "seconds": 0.47,
+          "evidence_chars": 131
+        }
+      }
+    },
+    {
+      "case": "dynamic_call",
+      "family": "library",
+      "description": "动态 getattr 调用使静态解析不完整",
+      "gold_files": [
+        "calculator.py"
+      ],
+      "gold_symbols": [
+        "calculator.apply_discount"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2191,
+      "incremental_seconds": 0.178,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.1808,
+        "files_scanned": 3,
+        "files_parsed": 3,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 6,
+        "edges": 6,
+        "unresolved": 2,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "e59f7f673bdf77f92953bc3d7b9b557df90f2055fc19198718be214ee65ee66c"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 0.5,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "calculator.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0027,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.2838,
+          "evidence_chars": 79
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.3204,
+          "evidence_chars": 79
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.3958,
+          "evidence_chars": 79
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.4204,
+          "evidence_chars": 79
+        }
+      }
+    },
+    {
+      "case": "module_export",
+      "family": "accounts",
+      "description": "包导出别名指向错误实现",
+      "gold_files": [
+        "pkg/calc.py"
+      ],
+      "gold_symbols": [
+        "pkg.calc.apply_discount"
+      ],
+      "test_failed": true,
+      "index_seconds": 0.2384,
+      "incremental_seconds": 0.1753,
+      "incremental_files_parsed": 1,
+      "index_metrics": {
+        "duration_seconds": 0.2123,
+        "files_scanned": 4,
+        "files_parsed": 4,
+        "files_skipped": 0,
+        "files_deleted": 0,
+        "symbols": 7,
+        "edges": 7,
+        "unresolved": 1,
+        "database_bytes": 98304,
+        "warnings": [],
+        "parse_errors": [],
+        "workspace_version": "181a8b2c4132954c3ea9dd4b93a6554f99339a75b68161c24f3f837050b1f158"
+      },
+      "variants": {
+        "B0_keyword": {
+          "metrics": {
+            "mrr_file": 0.3333333333333333,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": true,
+            "symbol_hit@5": false,
+            "recall@5": 1.0,
+            "all_gold@5": true,
+            "hit@10": true,
+            "symbol_hit@10": false,
+            "recall@10": 1.0,
+            "all_gold@10": true
+          },
+          "files": [
+            "service.py",
+            "pkg/__init__.py",
+            "pkg/calc.py"
+          ],
+          "symbols": [],
+          "seconds": 0.0014,
+          "evidence_chars": 0
+        },
+        "B1_bm25": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.2693,
+          "evidence_chars": 47
+        },
+        "B2_bm25_stack": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.3571,
+          "evidence_chars": 47
+        },
+        "B3_bm25_stack_graph": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.4121,
+          "evidence_chars": 47
+        },
+        "B4_hybrid": {
+          "metrics": {
+            "mrr_file": 0.0,
+            "mrr_symbol": 0.0,
+            "hit@1": false,
+            "symbol_hit@1": false,
+            "recall@1": 0.0,
+            "all_gold@1": false,
+            "hit@5": false,
+            "symbol_hit@5": false,
+            "recall@5": 0.0,
+            "all_gold@5": false,
+            "hit@10": false,
+            "symbol_hit@10": false,
+            "recall@10": 0.0,
+            "all_gold@10": false
+          },
+          "files": [
+            "service.py"
+          ],
+          "symbols": [
+            "service.order_total"
+          ],
+          "seconds": 0.4044,
+          "evidence_chars": 47
+        }
+      }
+    }
+  ],
+  "duration_seconds": 84.522
+}

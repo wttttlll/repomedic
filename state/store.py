@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import time
 from contextlib import contextmanager
 from dataclasses import asdict, fields
 from pathlib import Path
@@ -14,7 +15,14 @@ from typing import Any, Iterator
 
 from .checkpoint import Checkpoint
 from .journal import ToolPhase, ToolRecord
-from .models import AgentState, RunStatus
+from .models import (
+    AgentState,
+    FailureKind,
+    LeaseLost,
+    RecoveryDecision,
+    RunOutcome,
+    RunStatus,
+)
 
 # 单个工具输出可能非常大（例如完整测试日志），限制入库体积。
 MAX_RESULT_CHARS = 100_000
@@ -128,6 +136,7 @@ class SQLiteStateStore:
                     phase TEXT NOT NULL,
                     result_json TEXT,
                     idempotency_key TEXT,
+                    operation_id TEXT,
                     updated_at TEXT NOT NULL
                         DEFAULT CURRENT_TIMESTAMP,
                     PRIMARY KEY (run_id, call_id)
@@ -137,18 +146,113 @@ class SQLiteStateStore:
                 CREATE INDEX IF NOT EXISTS idx_tool_executions_run
                 ON tool_executions(run_id, updated_at)
             """)
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS patch_transactions (
+                    run_id TEXT NOT NULL,
+                    patch_id TEXT NOT NULL,
+                    state TEXT NOT NULL,
+                    base_commit TEXT NOT NULL,
+                    patch_sha256 TEXT NOT NULL,
+                    files_json TEXT NOT NULL,
+                    detail_json TEXT NOT NULL DEFAULT '{}',
+                    updated_at TEXT NOT NULL
+                        DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (run_id, patch_id)
+                )
+            """)
+            conn.execute("""
+                CREATE INDEX IF NOT EXISTS idx_patch_transactions_run
+                ON patch_transactions(run_id, updated_at)
+            """)
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS patch_transaction_events (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    run_id TEXT NOT NULL,
+                    patch_id TEXT NOT NULL,
+                    state TEXT NOT NULL,
+                    base_commit TEXT NOT NULL,
+                    patch_sha256 TEXT NOT NULL,
+                    files_json TEXT NOT NULL,
+                    detail_json TEXT NOT NULL DEFAULT '{}',
+                    created_at TEXT NOT NULL
+                        DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            conn.execute("""
+                CREATE INDEX IF NOT EXISTS idx_patch_events_run
+                ON patch_transaction_events(run_id, id)
+            """)
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS run_leases (
+                    run_id TEXT PRIMARY KEY,
+                    owner_id TEXT NOT NULL,
+                    fencing_token INTEGER NOT NULL,
+                    acquired_at REAL NOT NULL,
+                    expires_at REAL NOT NULL,
+                    heartbeat_at REAL NOT NULL
+                )
+            """)
+            # 旧数据库兼容：补 operation_id 列（可重复执行）。
+            cols = {
+                row["name"] for row in conn.execute(
+                    "PRAGMA table_info(tool_executions)"
+                ).fetchall()
+            }
+            if "operation_id" not in cols:
+                conn.execute(
+                    "ALTER TABLE tool_executions "
+                    "ADD COLUMN operation_id TEXT"
+                )
+            conn.execute(
+                "DROP INDEX IF EXISTS idx_tool_idempotency_unique"
+            )
+            conn.execute("""
+                CREATE UNIQUE INDEX IF NOT EXISTS
+                idx_tool_idempotency_unique
+                ON tool_executions(run_id, idempotency_key)
+                WHERE idempotency_key IS NOT NULL
+                  AND phase IN (
+                      'executing', 'unknown', 'succeeded'
+                  )
+            """)
 
     # ------------------------------------------------------------------ 状态
     @staticmethod
     def _serialize_state(state: AgentState) -> str:
         data = asdict(state)
         data["status"] = state.status.value
+        data["outcome"] = state.outcome.value
+        data["failure_kind"] = state.failure_kind.value
+        data["recovery_decision"] = state.recovery_decision.value
         return _json(data)
 
     @staticmethod
     def _row_to_state(row: sqlite3.Row) -> AgentState:
         data = json.loads(row["state_json"])
         data["status"] = RunStatus(data["status"])
+        # 兼容 Phase 0 之前写入的 state_json：缺少新字段时使用默认值，
+        # 不删除、不改写旧记录。
+        try:
+            data["outcome"] = RunOutcome(
+                data.get("outcome", RunOutcome.NONE.value)
+            )
+        except ValueError:
+            data["outcome"] = RunOutcome.NONE
+        try:
+            data["failure_kind"] = FailureKind(
+                data.get("failure_kind", FailureKind.NONE.value)
+            )
+        except ValueError:
+            data["failure_kind"] = FailureKind.NONE
+        try:
+            data["recovery_decision"] = RecoveryDecision(
+                data.get(
+                    "recovery_decision",
+                    RecoveryDecision.NONE.value,
+                )
+            )
+        except ValueError:
+            data["recovery_decision"] = RecoveryDecision.NONE
         known = {item.name for item in fields(AgentState)}
         return AgentState(**{
             key: value for key, value in data.items() if key in known
@@ -209,6 +313,30 @@ class SQLiteStateStore:
 
         return [self._row_to_state(row) for row in rows]
 
+    @staticmethod
+    def _assert_lease(
+        conn: sqlite3.Connection,
+        state: AgentState,
+    ) -> None:
+        if state.lease_token is None:
+            return
+        row = conn.execute(
+            "SELECT owner_id, fencing_token, expires_at "
+            "FROM run_leases WHERE run_id = ?",
+            (state.run_id,),
+        ).fetchone()
+        now = time.time()
+        if (
+            row is None
+            or row["owner_id"] != state.lease_owner
+            or int(row["fencing_token"]) != int(state.lease_token)
+            or float(row["expires_at"]) <= now
+        ):
+            raise LeaseLost(
+                f"Run {state.run_id} 执行权已失效："
+                f"owner/token 不匹配或租约已过期"
+            )
+
     def commit(
         self,
         state: AgentState,
@@ -228,6 +356,7 @@ class SQLiteStateStore:
         data["version"] = next_version
 
         with self._transaction() as conn:
+            self._assert_lease(conn, state)
             cursor = conn.execute("""
                 UPDATE agent_runs
                 SET status = ?,
@@ -287,14 +416,15 @@ class SQLiteStateStore:
                 conn.execute("""
                     INSERT INTO tool_executions
                     (run_id, call_id, name, arguments_json,
-                     phase, result_json, idempotency_key)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                     phase, result_json, idempotency_key, operation_id)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(run_id, call_id) DO UPDATE SET
                         name = excluded.name,
                         arguments_json = excluded.arguments_json,
                         phase = excluded.phase,
                         result_json = excluded.result_json,
                         idempotency_key = excluded.idempotency_key,
+                        operation_id = excluded.operation_id,
                         updated_at = CURRENT_TIMESTAMP
                 """, (
                     tool.run_id,
@@ -304,6 +434,7 @@ class SQLiteStateStore:
                     tool.phase.value,
                     tool.result_json,
                     tool.idempotency_key,
+                    tool.operation_id,
                 ))
             elif tool_phase is not None:
                 call_id, phase, name = tool_phase
@@ -456,6 +587,7 @@ class SQLiteStateStore:
                 phase=ToolPhase(row["phase"]),
                 result_json=row["result_json"],
                 idempotency_key=row["idempotency_key"],
+                operation_id=row["operation_id"],
             )
             for row in rows
         ]
@@ -478,7 +610,136 @@ class SQLiteStateStore:
             phase=ToolPhase(row["phase"]),
             result_json=row["result_json"],
             idempotency_key=row["idempotency_key"],
+            operation_id=row["operation_id"],
         )
+
+    def find_tool_by_idempotency(
+        self,
+        run_id: str,
+        idempotency_key: str,
+    ) -> ToolRecord | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM tool_executions "
+                "WHERE run_id = ? AND idempotency_key = ? "
+                "ORDER BY rowid DESC LIMIT 1",
+                (run_id, idempotency_key),
+            ).fetchone()
+        if row is None:
+            return None
+        return ToolRecord(
+            run_id=row["run_id"],
+            call_id=row["call_id"],
+            name=row["name"],
+            arguments_json=row["arguments_json"],
+            phase=ToolPhase(row["phase"]),
+            result_json=row["result_json"],
+            idempotency_key=row["idempotency_key"],
+            operation_id=row["operation_id"],
+        )
+
+    def list_patch_transactions_by_sha(
+        self, run_id: str, patch_sha256: str
+    ) -> list[dict[str, Any]]:
+        return [
+            item for item in self.load_patch_transactions(run_id)
+            if item.get("patch_sha256") == patch_sha256
+        ]
+
+    # ---------------------------------------------------------- Patch 事务
+    def record_patch_transaction(
+        self,
+        run_id: str,
+        *,
+        patch_id: str,
+        state: str,
+        base_commit: str,
+        patch_sha256: str,
+        files: list[str],
+        detail: dict[str, Any] | None = None,
+        lease_owner: str | None = None,
+        lease_token: int | None = None,
+    ) -> None:
+        with self._transaction() as conn:
+            if lease_token is not None:
+                row = conn.execute(
+                    "SELECT owner_id, fencing_token, expires_at "
+                    "FROM run_leases WHERE run_id = ?",
+                    (run_id,),
+                ).fetchone()
+                if (
+                    row is None
+                    or row["owner_id"] != lease_owner
+                    or int(row["fencing_token"]) != int(lease_token)
+                    or float(row["expires_at"]) <= time.time()
+                ):
+                    raise LeaseLost(
+                        f"Run {run_id} 执行权已失效，拒绝写入 Patch 事务"
+                    )
+            conn.execute("""
+                INSERT INTO patch_transactions
+                (run_id, patch_id, state, base_commit,
+                 patch_sha256, files_json, detail_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(run_id, patch_id) DO UPDATE SET
+                    state = excluded.state,
+                    base_commit = excluded.base_commit,
+                    patch_sha256 = excluded.patch_sha256,
+                    files_json = excluded.files_json,
+                    detail_json = excluded.detail_json,
+                    updated_at = CURRENT_TIMESTAMP
+            """, (
+                run_id,
+                patch_id,
+                state,
+                base_commit,
+                patch_sha256,
+                _json(files),
+                _json(detail or {}),
+            ))
+            conn.execute("""
+                INSERT INTO patch_transaction_events
+                (run_id, patch_id, state, base_commit,
+                 patch_sha256, files_json, detail_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, (
+                run_id,
+                patch_id,
+                state,
+                base_commit,
+                patch_sha256,
+                _json(files),
+                _json(detail or {}),
+            ))
+
+    def load_patch_transactions(
+        self, run_id: str
+    ) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM patch_transaction_events "
+                "WHERE run_id = ? ORDER BY id",
+                (run_id,),
+            ).fetchall()
+        return [
+            {
+                "run_id": row["run_id"],
+                "patch_id": row["patch_id"],
+                "state": row["state"],
+                "base_commit": row["base_commit"],
+                "patch_sha256": row["patch_sha256"],
+                "files": json.loads(row["files_json"]),
+                "detail": json.loads(row["detail_json"]),
+                "updated_at": row["created_at"],
+            }
+            for row in rows
+        ]
+
+    def latest_patch_transaction(
+        self, run_id: str
+    ) -> dict[str, Any] | None:
+        rows = self.load_patch_transactions(run_id)
+        return rows[-1] if rows else None
 
     # ------------------------------------------------------------------ 事件
     def latest_checkpoint_event(

@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "reproduced": true,
+  "target": {
+    "status": "FAIL",
+    "passed": false,
+    "exit_code": 1,
+    "test_ids": [
+      "tests/test_order::test_discount"
+    ],
+    "test_count": 1,
+    "duration_seconds": 1.558,
+    "command": [
+      "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--tb=short",
+      "--junitxml=C:\\Users\\20866\\AppData\\Local\\Temp\\repomedic-junit-fiig4tab\\result.xml",
+      "tests/test_order.py::test_discount"
+    ],
+    "environment": {
+      "executor": "local-subprocess",
+      "python": "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
+    },
+    "targets": [
+      "tests/test_order.py::test_discount"
+    ],
+    "output_tail": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________________ test_discount ________________________________\ntests\\test_order.py:4: in test_discount\n    assert order_total(100) == 90\nE   assert 101 == 90\nE    +  where 101 = order_total(100)\n=========================== short test summary info ===========================\nFAILED tests/test_order.py::test_discount - assert 101 == 90\n1 failed in 0.25s\n"
+  },
+  "regression": {
+    "status": "PASS",
+    "passed": true,
+    "exit_code": 0,
+    "test_ids": [
+      "tests/test_regression::test_regression_smoke"
+    ],
+    "test_count": 1,
+    "duration_seconds": 1.429,
+    "command": [
+      "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--tb=short",
+      "--junitxml=C:\\Users\\20866\\AppData\\Local\\Temp\\repomedic-junit-1labq74_\\result.xml",
+      "tests/test_regression.py"
+    ],
+    "environment": {
+      "executor": "local-subprocess",
+      "python": "C:\\Users\\20866\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
+    },
+    "targets": [
+      "tests/test_regression.py"
+    ],
+    "output_tail": ".                                                                        [100%]\n1 passed in 0.10s\n"
+  },
+  "integrity": {
+    "status": "PASS",
+    "changed": [],
+    "added": [],
+    "deleted": [],
+    "protected_file_count": 2
+  },
+  "failure_kind": null,
+  "message": "目标测试已复现失败",
+  "target_ids_before": [
+    "tests/test_order::test_discount"
+  ]
+}

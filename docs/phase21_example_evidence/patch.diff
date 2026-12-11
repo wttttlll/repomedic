@@ -1,0 +1,18 @@
+diff --git a/calculator.py b/calculator.py
+index 317363f..e90aa45 100644
+--- a/calculator.py
++++ b/calculator.py
+@@ -1,2 +1,2 @@
+ def apply_discount(price):
+-    return price
++    return price * 0.9
+diff --git a/service.py b/service.py
+index 2013989..fe2b96c 100644
+--- a/service.py
++++ b/service.py
+@@ -2,4 +2,4 @@ from calculator import apply_discount
+ 
+ 
+ def order_total(price):
+-    return apply_discount(price) + 1
++    return apply_discount(price)

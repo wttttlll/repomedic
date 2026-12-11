@@ -1,0 +1,28 @@
+{
+  "run_id": "833a0ea0-b1d0-4f75-beff-a7b28650a9bd",
+  "repo_path": "C:\\Users\\20866\\AppData\\Local\\Temp\\p1agent-bpszrn45\\repo",
+  "base_revision": "HEAD",
+  "base_commit": "ed8734fcd7519e002be4ea7b3ffe9b2bb9748e76",
+  "worktree_path": "C:\\Users\\20866\\AppData\\Local\\Temp\\p1agent-bpszrn45\\wt\\833a0ea0-b1d0-4f75-beff-a7b28650a9bd",
+  "target_tests": [
+    "tests/test_order.py::test_discount"
+  ],
+  "regression_tests": [
+    "tests/test_regression.py"
+  ],
+  "test_image": "repomedic-pytest:3.12",
+  "test_timeout": 60,
+  "max_patch_bytes": 512000,
+  "max_patch_files": 50,
+  "allowed_read_paths": [
+    "."
+  ],
+  "allowed_write_paths": [
+    "."
+  ],
+  "protected_paths": [],
+  "worktree_root": "C:\\Users\\20866\\AppData\\Local\\Temp\\p1agent-bpszrn45\\wt",
+  "hidden_tests_path": null,
+  "dirty_user_tree": false,
+  "created_at": "2026-12-06T08:06:19.485568+00:00"
+}

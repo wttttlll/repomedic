@@ -6,6 +6,8 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from core.test_runner import run_unittest
 from repomedic_mcp.bridge import test_result_to_json as _test_result_to_json
 from repomedic_mcp.bridge import to_deepseek_tools
@@ -47,12 +49,14 @@ class MCPV2Tests(unittest.TestCase):
             encoding="utf-8",
         )
 
+    @pytest.mark.docker
     def test_shared_runner_pass(self):
         result = run_unittest(self.repo)
         self.assertTrue(result["passed"], result)
         self.assertEqual(result["test_count"], 1)
         self.assertEqual(result["returncode"], 0)
 
+    @pytest.mark.docker
     def test_shared_runner_fail(self):
         (self.repo / "calc.py").write_text(
             "def add(a, b):\n    return a - b\n", encoding="utf-8",

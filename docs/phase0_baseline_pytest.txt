@@ -1,0 +1,1780 @@
+...............................s.................FFFF.................s. [ 44%]
+......FF...FFFFFFFFFFFFFFFFF.F.FFFs......................... [ 81%]
+............FFF...FFFF...F....                                           [100%]
+================================== FAILURES ===================================
+_______________ HooksRollbackTests.test_api_exception_rollback ________________
+
+self = <test_hooks_rollback.HooksRollbackTests testMethod=test_api_exception_rollback>
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+    
+        self.base = Path(temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+    
+        self.calc = self.root / "calc.py"
+        self.calc.write_text(BAD, encoding="utf-8")
+    
+        self.sessions = FakeSessions()
+        self.logs = []
+    
+        # 隔离真实文件操作和模型上下文压缩
+        replacements = [
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (
+                agent,
+                "HOOKS",
+                HookManager(logger=self.logs.append),
+            ),
+            (
+                agent.COMPRESSOR,
+                "build",
+                lambda **kwargs: kwargs["messages"],
+            ),
+            (agent, "run_tool", self.fake_run_tool),
+            (
+                agent,
+                "_checked_test_result",
+                lambda result: result,
+            ),
+        ]
+    
+        for obj, attr, value in replacements:
+            patcher = patch.object(obj, attr, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+    
+        if hasattr(agent, "SKILL_LOADER"):
+            patcher = patch.object(
+                agent.SKILL_LOADER,
+                "select",
+                return_value=None,
+            )
+>           patcher.start()
+
+tests\test_hooks_rollback.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020643E0AF30>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+____________ HooksRollbackTests.test_docker_error_timeout_rollback ____________
+
+self = <test_hooks_rollback.HooksRollbackTests testMethod=test_docker_error_timeout_rollback>
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+    
+        self.base = Path(temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+    
+        self.calc = self.root / "calc.py"
+        self.calc.write_text(BAD, encoding="utf-8")
+    
+        self.sessions = FakeSessions()
+        self.logs = []
+    
+        # 隔离真实文件操作和模型上下文压缩
+        replacements = [
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (
+                agent,
+                "HOOKS",
+                HookManager(logger=self.logs.append),
+            ),
+            (
+                agent.COMPRESSOR,
+                "build",
+                lambda **kwargs: kwargs["messages"],
+            ),
+            (agent, "run_tool", self.fake_run_tool),
+            (
+                agent,
+                "_checked_test_result",
+                lambda result: result,
+            ),
+        ]
+    
+        for obj, attr, value in replacements:
+            patcher = patch.object(obj, attr, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+    
+        if hasattr(agent, "SKILL_LOADER"):
+            patcher = patch.object(
+                agent.SKILL_LOADER,
+                "select",
+                return_value=None,
+            )
+>           patcher.start()
+
+tests\test_hooks_rollback.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020643E0C620>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+________________ HooksRollbackTests.test_readonly_denies_write ________________
+
+self = <test_hooks_rollback.HooksRollbackTests testMethod=test_readonly_denies_write>
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+    
+        self.base = Path(temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+    
+        self.calc = self.root / "calc.py"
+        self.calc.write_text(BAD, encoding="utf-8")
+    
+        self.sessions = FakeSessions()
+        self.logs = []
+    
+        # 隔离真实文件操作和模型上下文压缩
+        replacements = [
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (
+                agent,
+                "HOOKS",
+                HookManager(logger=self.logs.append),
+            ),
+            (
+                agent.COMPRESSOR,
+                "build",
+                lambda **kwargs: kwargs["messages"],
+            ),
+            (agent, "run_tool", self.fake_run_tool),
+            (
+                agent,
+                "_checked_test_result",
+                lambda result: result,
+            ),
+        ]
+    
+        for obj, attr, value in replacements:
+            patcher = patch.object(obj, attr, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+    
+        if hasattr(agent, "SKILL_LOADER"):
+            patcher = patch.object(
+                agent.SKILL_LOADER,
+                "select",
+                return_value=None,
+            )
+>           patcher.start()
+
+tests\test_hooks_rollback.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020643E0CD70>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+_______________ HooksRollbackTests.test_three_failures_rollback _______________
+
+self = <test_hooks_rollback.HooksRollbackTests testMethod=test_three_failures_rollback>
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+    
+        self.base = Path(temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+    
+        self.calc = self.root / "calc.py"
+        self.calc.write_text(BAD, encoding="utf-8")
+    
+        self.sessions = FakeSessions()
+        self.logs = []
+    
+        # 隔离真实文件操作和模型上下文压缩
+        replacements = [
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (
+                agent,
+                "HOOKS",
+                HookManager(logger=self.logs.append),
+            ),
+            (
+                agent.COMPRESSOR,
+                "build",
+                lambda **kwargs: kwargs["messages"],
+            ),
+            (agent, "run_tool", self.fake_run_tool),
+            (
+                agent,
+                "_checked_test_result",
+                lambda result: result,
+            ),
+        ]
+    
+        for obj, attr, value in replacements:
+            patcher = patch.object(obj, attr, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+    
+        if hasattr(agent, "SKILL_LOADER"):
+            patcher = patch.object(
+                agent.SKILL_LOADER,
+                "select",
+                return_value=None,
+            )
+>           patcher.start()
+
+tests\test_hooks_rollback.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020643E0FE60>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+_____________________ MCPV2Tests.test_shared_runner_fail ______________________
+
+self = <test_mcp_v2.MCPV2Tests testMethod=test_shared_runner_fail>
+
+    def test_shared_runner_fail(self):
+        (self.repo / "calc.py").write_text(
+            "def add(a, b):\n    return a - b\n", encoding="utf-8",
+        )
+        result = run_unittest(self.repo)
+        self.assertFalse(result["passed"])
+>       self.assertEqual(result["status"], "FAIL")
+E       AssertionError: 'ERROR' != 'FAIL'
+E       - ERROR
+E       + FAIL
+
+tests\test_mcp_v2.py:62: AssertionError
+_____________________ MCPV2Tests.test_shared_runner_pass ______________________
+
+self = <test_mcp_v2.MCPV2Tests testMethod=test_shared_runner_pass>
+
+    def test_shared_runner_pass(self):
+        result = run_unittest(self.repo)
+>       self.assertTrue(result["passed"], result)
+E       AssertionError: False is not true : {'status': 'ERROR', 'passed': False, 'returncode': 1, 'test_count': 0, 'output': '未获得 unittest 测试汇总（容器或测试环境可能未启动）。\nfailed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\n'}
+
+tests\test_mcp_v2.py:52: AssertionError
+____________ RefactorRegressionTests.test_api_exception_rolls_back ____________
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_api_exception_rolls_back>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x00000206452219A0>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+_ RefactorRegressionTests.test_batch_tool_calls_keep_ids_even_when_one_fails __
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_batch_tool_calls_keep_ids_even_when_one_fails>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020645222240>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+____________ RefactorRegressionTests.test_docker_error_rolls_back _____________
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_docker_error_rolls_back>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x00000206452D0EF0>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+___________ RefactorRegressionTests.test_docker_timeout_rolls_back ____________
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_docker_timeout_rolls_back>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020644139850>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+____ RefactorRegressionTests.test_early_false_claim_prompts_second_repair _____
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_early_false_claim_prompts_second_repair>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020645223080>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+____ RefactorRegressionTests.test_first_write_can_pass_real_runtime_state _____
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_first_write_can_pass_real_runtime_state>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x00000206452219A0>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+____ RefactorRegressionTests.test_mcp_calls_route_once_to_remote_executor _____
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_mcp_calls_route_once_to_remote_executor>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020645222060>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+_ RefactorRegressionTests.test_readonly_denies_write_even_if_model_forges_tool_call _
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_readonly_denies_write_even_if_model_forges_tool_call>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020645215220>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+___________ RefactorRegressionTests.test_readonly_hides_write_tool ____________
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_readonly_hides_write_tool>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x000002064522E660>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+_____________ RefactorRegressionTests.test_reject_test_file_write _____________
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_reject_test_file_write>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020645223650>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+_ RefactorRegressionTests.test_subagent_cannot_gain_write_permission_from_main_agent _
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_subagent_cannot_gain_write_permission_from_main_agent>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020644139820>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+_______ RefactorRegressionTests.test_subagent_is_only_dispatched_twice ________
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_subagent_is_only_dispatched_twice>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x000002064522F380>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+_ RefactorRegressionTests.test_subagent_noncompleted_returns_error_not_success _
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_subagent_noncompleted_returns_error_not_success>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x000002064522DF70>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+_________ RefactorRegressionTests.test_suspicious_pass_does_not_count _________
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_suspicious_pass_does_not_count>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x000002064522C2F0>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+_ RefactorRegressionTests.test_three_failures_rollback_and_pair_all_batch_calls _
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_three_failures_rollback_and_pair_all_batch_calls>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000020643C10FE0>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+_________ RefactorRegressionTests.test_untrusted_path_is_not_readable _________
+
+self = <test_refactor_regression.RefactorRegressionTests testMethod=test_untrusted_path_is_not_readable>
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "demo_repo"
+        self.root.mkdir()
+        (self.root / "calc.py").write_text(WRONG, encoding="utf-8")
+        (self.root / "test_calc.py").write_text("# tests are mocked", encoding="utf-8")
+    
+        for obj, attr, value in (
+            (agent, "ROOT", self.root),
+            (agent, "BASE", self.base),
+            (agent.COMPRESSOR,
+             "build", lambda **kwargs: kwargs["messages"]),
+            (agent.SKILL_LOADER, "select", lambda task: None),
+        ):
+            p = patch.object(obj, attr, value)
+>           p.start()
+
+tests\test_refactor_regression.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1624: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x000002064522E6F0>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <skills.skill_loader.SkillLoader object at 0x00000206428EC170> does not have the attribute 'select'
+
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py:1437: AttributeError
+__________ SkillLoaderTests.test_context_is_guidance_not_tool_grant ___________
+
+self = <test_skill_loader.SkillLoaderTests testMethod=test_context_is_guidance_not_tool_grant>
+
+    def test_context_is_guidance_not_tool_grant(self):
+>       result = format_skill_context(self.loader.select("@repo-debug"))
+                                      ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'SkillLoader' object has no attribute 'select'
+
+tests\test_skill_loader.py:60: AttributeError
+__________________ SkillLoaderTests.test_explicit_activation __________________
+
+self = <test_skill_loader.SkillLoaderTests testMethod=test_explicit_activation>
+
+    def test_explicit_activation(self):
+>       skill = self.loader.select("@repo-debug inspect calc.py")
+                ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'SkillLoader' object has no attribute 'select'
+
+tests\test_skill_loader.py:37: AttributeError
+________ SkillLoaderTests.test_irrelevant_task_does_not_activate_skill ________
+
+self = <test_skill_loader.SkillLoaderTests testMethod=test_irrelevant_task_does_not_activate_skill>
+
+    def test_irrelevant_task_does_not_activate_skill(self):
+>       self.assertIsNone(self.loader.select("What time is it?"))
+                          ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'SkillLoader' object has no attribute 'select'
+
+tests\test_skill_loader.py:41: AttributeError
+_____________ SkillLoaderTests.test_keyword_activates_repo_debug ______________
+
+self = <test_skill_loader.SkillLoaderTests testMethod=test_keyword_activates_repo_debug>
+
+    def test_keyword_activates_repo_debug(self):
+>       skill = self.loader.select("\u4fee\u4e00\u4e0bbug")
+                ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'SkillLoader' object has no attribute 'select'
+
+tests\test_skill_loader.py:32: AttributeError
+______________ SkillLoaderTests.test_oversized_skill_is_rejected ______________
+
+self = <test_skill_loader.SkillLoaderTests testMethod=test_oversized_skill_is_rejected>
+
+    def test_oversized_skill_is_rejected(self):
+        self.file.write_text(
+            "---\nname: repo-debug\ndescription: A debug skill\n---\n"
+            + ("A" * 34000), encoding="utf-8",
+        )
+        with self.assertRaises(ValueError):
+>           self.loader.select("@repo-debug")
+            ^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'SkillLoader' object has no attribute 'select'
+
+tests\test_skill_loader.py:57: AttributeError
+________________ test_resume_blocks_uncertain_side_effect_tool ________________
+
+agent_runtime = (WindowsPath('C:/Users/20866/AppData/Local/Temp/pytest-of-20866/pytest-7/test_resume_blocks_uncertain_s0/demo_repo'), <state.store.SQLiteStateStore object at 0x0000020643E6CE90>, <state.manager.StateManager object at 0x0000020643E6C9E0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000206411FEBA0>
+
+    def test_resume_blocks_uncertain_side_effect_tool(
+        agent_runtime, monkeypatch
+    ):
+        root, store, manager = agent_runtime
+        session_id = "session-resume-uncertain"
+        task = "修复 calc.py"
+        pending = [_pending_call(
+            "write_file", "c1",
+            {"path": "calc.py", "content": "def add(a, b):\n    return a + b\n"},
+        )]
+    
+        state = manager.create(session_id, task)
+        state.metadata["allow_write"] = True
+        manager.start(state)
+        manager.set_iteration(
+            state, 1, messages=_resume_base_messages(task)
+        )
+        manager.save_checkpoint(
+            state,
+            messages=_planned_messages(task, pending),
+            pending_tool_calls=pending,
+            next_tool_index=0,
+        )
+        manager.tool_started(
+            state, "c1", "write_file", pending[0]["function"]["arguments"],
+            index=0,
+        )
+        manager.tool_executing(state, "c1")
+    
+        calls = _counting_run_tool(monkeypatch)
+        client = FakeClient()
+    
+>       with pytest.raises(agent.ResumeBlocked) as excinfo:
+                           ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'agent' has no attribute 'ResumeBlocked'
+
+tests\test_state.py:1146: AttributeError
+______________ test_resume_refuses_changed_workspace_after_write ______________
+
+agent_runtime = (WindowsPath('C:/Users/20866/AppData/Local/Temp/pytest-of-20866/pytest-7/test_resume_refuses_changed_wo0/demo_repo'), <state.store.SQLiteStateStore object at 0x0000020645221070>, <state.manager.StateManager object at 0x00000206452237D0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020645223D40>
+
+    def test_resume_refuses_changed_workspace_after_write(
+        agent_runtime, monkeypatch
+    ):
+        root, store, manager = agent_runtime
+        session_id = "session-resume-workspace"
+        task = "修复 calc.py"
+        new_content = "def add(a, b):\n    return a + b\n"
+        write_args = {"path": "calc.py", "content": new_content}
+        write_output = agent.run_tool(
+            "write_file", write_args, allow_write=True
+        )
+        pass_result = {
+            "status": "PASS",
+            "passed": True,
+            "returncode": 0,
+            "test_count": 2,
+            "output": "Ran 2 tests - OK",
+        }
+        record_output = (
+            write_output
+            + "\n[Python 自动验证]\n"
+            + json.dumps(pass_result, ensure_ascii=False)
+        )
+        pending = [_pending_call("write_file", "c1", write_args)]
+    
+        state = manager.create(session_id, task)
+        state.metadata["allow_write"] = True
+        manager.start(state)
+        manager.set_iteration(
+            state, 1, messages=_resume_base_messages(task)
+        )
+        manager.save_checkpoint(
+            state,
+            messages=_planned_messages(task, pending),
+            pending_tool_calls=pending,
+            next_tool_index=0,
+        )
+        manager.tool_started(
+            state, "c1", "write_file",
+            json.dumps(write_args, ensure_ascii=False), index=0,
+        )
+        manager.tool_executing(state, "c1")
+        manager.tool_finished(state, "c1", "executed", record_output)
+    
+        # 工作区在崩溃后被外部修改，快照无法证明当前状态。
+        (root / "calc.py").write_text("tampered\n", encoding="utf-8")
+        client = FakeClient()
+        calls = _counting_run_tool(monkeypatch)
+    
+>       with pytest.raises(agent.ResumeBlocked) as excinfo:
+                           ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'agent' has no attribute 'ResumeBlocked'
+
+tests\test_state.py:1208: AttributeError
+______________ test_resume_refuses_failed_write_without_snapshot ______________
+
+agent_runtime = (WindowsPath('C:/Users/20866/AppData/Local/Temp/pytest-of-20866/pytest-7/test_resume_refuses_failed_wri0/demo_repo'), <state.store.SQLiteStateStore object at 0x0000020643E6F620>, <state.manager.StateManager object at 0x0000020643E6C080>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020643E6E3C0>
+
+    def test_resume_refuses_failed_write_without_snapshot(
+        agent_runtime, monkeypatch
+    ):
+        _, store, manager = agent_runtime
+        session_id = "session-resume-failed-write"
+        task = "修复 calc.py"
+        pending = [_pending_call(
+            "write_file", "c1",
+            {"path": "calc.py", "content": "def add(a, b):\n    return a + b\n"},
+        )]
+    
+        state = manager.create(session_id, task)
+        state.metadata["allow_write"] = True
+        manager.start(state)
+        manager.set_iteration(
+            state, 1, messages=_resume_base_messages(task)
+        )
+        manager.save_checkpoint(
+            state,
+            messages=_planned_messages(task, pending),
+            pending_tool_calls=pending,
+            next_tool_index=0,
+        )
+        manager.tool_started(
+            state, "c1", "write_file", pending[0]["function"]["arguments"],
+            index=0,
+        )
+        manager.tool_executing(state, "c1")
+        manager.tool_finished(
+            state, "c1", "raised",
+            "工具错误: PermissionError: 当前是只读模式",
+        )
+    
+        client = FakeClient()
+        calls = _counting_run_tool(monkeypatch)
+    
+>       with pytest.raises(agent.ResumeBlocked) as excinfo:
+                           ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'agent' has no attribute 'ResumeBlocked'
+
+tests\test_state.py:1253: AttributeError
+__________ test_manual_confirmed_execution_after_uncommitted_journal __________
+
+agent_runtime = (WindowsPath('C:/Users/20866/AppData/Local/Temp/pytest-of-20866/pytest-7/test_manual_confirmed_executio0/demo_repo'), <state.store.SQLiteStateStore object at 0x00000206452FD0A0>, <state.manager.StateManager object at 0x00000206452FEA80>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000206452FD490>
+
+    def test_manual_confirmed_execution_after_uncommitted_journal(
+        agent_runtime, monkeypatch
+    ):
+        root, store, manager = agent_runtime
+        session_id = "session-manual-executed"
+        task = "修复 calc.py"
+        new_content = "def add(a, b):\n    return a + b\n"
+        write_args = {"path": "calc.py", "content": new_content}
+    
+        write_output = agent.run_tool(
+            "write_file", write_args, allow_write=True
+        )
+        record_output = _verification_output(write_output)
+        pending = [_pending_call("write_file", "c1", write_args)]
+    
+        state = manager.create(session_id, task)
+        state.metadata["allow_write"] = True
+        manager.start(state)
+        manager.set_iteration(
+            state, 1, messages=_resume_base_messages(task)
+        )
+        manager.save_checkpoint(
+            state,
+            messages=_planned_messages(task, pending),
+            pending_tool_calls=pending,
+            next_tool_index=0,
+        )
+        manager.tool_started(
+            state, "c1", "write_file",
+            json.dumps(write_args, ensure_ascii=False), index=0,
+        )
+        manager.tool_executing(state, "c1")
+        # 文件已写入，但 tool_finished 尚未提交。
+    
+        calls = _counting_run_tool(monkeypatch)
+>       with pytest.raises(agent.ResumeBlocked):
+                           ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'agent' has no attribute 'ResumeBlocked'
+
+tests\test_state.py:1411: AttributeError
+________ test_manual_not_executed_retries_write_after_workspace_check _________
+
+agent_runtime = (WindowsPath('C:/Users/20866/AppData/Local/Temp/pytest-of-20866/pytest-7/test_manual_not_executed_retri0/demo_repo'), <state.store.SQLiteStateStore object at 0x00000206452FEFF0>, <state.manager.StateManager object at 0x00000206452FC560>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000206452FCF50>
+
+    def test_manual_not_executed_retries_write_after_workspace_check(
+        agent_runtime, monkeypatch
+    ):
+        root, store, manager = agent_runtime
+        session_id = "session-manual-retry"
+        task = "修复 calc.py"
+        original = (root / "calc.py").read_text(encoding="utf-8")
+        new_content = "def add(a, b):\n    # fixed\n    return a + b\n"
+        pending = [_pending_call(
+            "write_file", "c1",
+            {"path": "calc.py", "content": new_content},
+        )]
+    
+        state = manager.create(session_id, task)
+        state.metadata["allow_write"] = True
+        manager.start(state)
+        manager.set_iteration(
+            state, 1, messages=_resume_base_messages(task)
+        )
+        manager.save_checkpoint(
+            state,
+            messages=_planned_messages(task, pending),
+            pending_tool_calls=pending,
+            next_tool_index=0,
+        )
+        manager.tool_started(
+            state, "c1", "write_file",
+            pending[0]["function"]["arguments"], index=0,
+        )
+        manager.tool_executing(state, "c1")
+    
+        calls = _counting_run_tool(monkeypatch)
+>       with pytest.raises(agent.ResumeBlocked):
+                           ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'agent' has no attribute 'ResumeBlocked'
+
+tests\test_state.py:1472: AttributeError
+_______ test_manual_not_executed_rejects_when_workspace_matches_target ________
+
+agent_runtime = (WindowsPath('C:/Users/20866/AppData/Local/Temp/pytest-of-20866/pytest-7/test_manual_not_executed_rejec0/demo_repo'), <state.store.SQLiteStateStore object at 0x00000206452FCFB0>, <state.manager.StateManager object at 0x00000206452FD670>)
+
+    def test_manual_not_executed_rejects_when_workspace_matches_target(
+        agent_runtime,
+    ):
+        root, store, manager = agent_runtime
+        new_content = "def add(a, b):\n    return a + b\n"
+        write_args = {"path": "calc.py", "content": new_content}
+        agent.run_tool("write_file", write_args, allow_write=True)
+    
+        pending = [_pending_call("write_file", "c1", write_args)]
+        state = manager.create("session-manual-reject", "修复 calc.py")
+        state.metadata["allow_write"] = True
+        manager.start(state)
+        manager.set_iteration(
+            state, 1, messages=_resume_base_messages("修复 calc.py")
+        )
+        manager.save_checkpoint(
+            state,
+            messages=_planned_messages("修复 calc.py", pending),
+            pending_tool_calls=pending,
+            next_tool_index=0,
+        )
+        manager.tool_started(
+            state, "c1", "write_file",
+            json.dumps(write_args, ensure_ascii=False), index=0,
+        )
+        manager.tool_executing(state, "c1")
+        manager.wait_for_approval(state, "副作用未知")
+    
+>       with pytest.raises(agent.ApprovalError, match="目标内容|已经执行"):
+                           ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'agent' has no attribute 'ApprovalError'
+
+tests\test_state.py:1536: AttributeError
+___________ test_non_verifiable_tool_requires_manual_verified_retry ___________
+
+agent_runtime = (WindowsPath('C:/Users/20866/AppData/Local/Temp/pytest-of-20866/pytest-7/test_non_verifiable_tool_requi0/demo_repo'), <state.store.SQLiteStateStore object at 0x00000206452FE1B0>, <state.manager.StateManager object at 0x00000206452FC320>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000206452FDA90>
+
+    def test_non_verifiable_tool_requires_manual_verified_retry(
+        agent_runtime, monkeypatch
+    ):
+        _, store, manager = agent_runtime
+        session_id = "session-manual-ppt"
+        pending = [_pending_call(
+            "generate_ppt", "c1",
+            {"filename": "a.pptx", "slides": [{"title": "x"}]},
+        )]
+    
+        state = manager.create(session_id, "生成 PPT")
+        state.metadata["allow_write"] = True
+        manager.start(state)
+        manager.set_iteration(
+            state, 1, messages=_resume_base_messages("生成 PPT")
+        )
+        manager.save_checkpoint(
+            state,
+            messages=_planned_messages("生成 PPT", pending),
+            pending_tool_calls=pending,
+            next_tool_index=0,
+        )
+    
+        calls = _counting_run_tool(monkeypatch)
+>       with pytest.raises(agent.ResumeBlocked) as excinfo:
+                           ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'agent' has no attribute 'ResumeBlocked'
+
+tests\test_state.py:1568: AttributeError
+___________ test_manual_confirmed_execution_rejects_external_change ___________
+
+agent_runtime = (WindowsPath('C:/Users/20866/AppData/Local/Temp/pytest-of-20866/pytest-7/test_manual_confirmed_executio1/demo_repo'), <state.store.SQLiteStateStore object at 0x0000020643E6D190>, <state.manager.StateManager object at 0x0000020643E6D7C0>)
+
+    def test_manual_confirmed_execution_rejects_external_change(
+        agent_runtime,
+    ):
+        root, store, manager = agent_runtime
+        new_content = "def add(a, b):\n    # fixed\n    return a + b\n"
+        pending = [_pending_call(
+            "write_file", "c1",
+            {"path": "calc.py", "content": new_content},
+        )]
+    
+        state = manager.create("session-external", "修复 calc.py")
+        state.metadata["allow_write"] = True
+        manager.start(state)
+        manager.set_iteration(
+            state, 1, messages=_resume_base_messages("修复 calc.py")
+        )
+        manager.save_checkpoint(
+            state,
+            messages=_planned_messages("修复 calc.py", pending),
+            pending_tool_calls=pending,
+            next_tool_index=0,
+        )
+        manager.tool_started(
+            state, "c1", "write_file",
+            json.dumps(
+                {"path": "calc.py", "content": new_content},
+                ensure_ascii=False,
+            ),
+            index=0,
+        )
+        manager.tool_executing(state, "c1")
+        manager.wait_for_approval(state, "副作用未知")
+    
+        # 崩溃后文件被外部修改，既不是目标内容，也不是可核对状态。
+        (root / "calc.py").write_text(
+            "external change\n", encoding="utf-8"
+        )
+    
+>       with pytest.raises(agent.ApprovalError, match="不一致"):
+                           ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'agent' has no attribute 'ApprovalError'
+
+tests\test_state.py:1754: AttributeError
+============================== warnings summary ===============================
+subagents\test_analyst.py:12
+  C:\Users\20866\Desktop\Agent\repomedic\repomedic\subagents\test_analyst.py:12: PytestCollectionWarning: cannot collect test class 'TestAnalystSubAgent' because it has a __init__ constructor (from: tests/test_subagent.py)
+    class TestAnalystSubAgent:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_hooks_rollback.py::HooksRollbackTests::test_api_exception_rollback
+FAILED tests/test_hooks_rollback.py::HooksRollbackTests::test_docker_error_timeout_rollback
+FAILED tests/test_hooks_rollback.py::HooksRollbackTests::test_readonly_denies_write
+FAILED tests/test_hooks_rollback.py::HooksRollbackTests::test_three_failures_rollback
+FAILED tests/test_mcp_v2.py::MCPV2Tests::test_shared_runner_fail - AssertionE...
+FAILED tests/test_mcp_v2.py::MCPV2Tests::test_shared_runner_pass - AssertionE...
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_api_exception_rolls_back
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_batch_tool_calls_keep_ids_even_when_one_fails
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_docker_error_rolls_back
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_docker_timeout_rolls_back
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_early_false_claim_prompts_second_repair
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_first_write_can_pass_real_runtime_state
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_mcp_calls_route_once_to_remote_executor
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_readonly_denies_write_even_if_model_forges_tool_call
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_readonly_hides_write_tool
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_reject_test_file_write
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_subagent_cannot_gain_write_permission_from_main_agent
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_subagent_is_only_dispatched_twice
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_subagent_noncompleted_returns_error_not_success
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_suspicious_pass_does_not_count
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_three_failures_rollback_and_pair_all_batch_calls
+FAILED tests/test_refactor_regression.py::RefactorRegressionTests::test_untrusted_path_is_not_readable
+FAILED tests/test_skill_loader.py::SkillLoaderTests::test_context_is_guidance_not_tool_grant
+FAILED tests/test_skill_loader.py::SkillLoaderTests::test_explicit_activation
+FAILED tests/test_skill_loader.py::SkillLoaderTests::test_irrelevant_task_does_not_activate_skill
+FAILED tests/test_skill_loader.py::SkillLoaderTests::test_keyword_activates_repo_debug
+FAILED tests/test_skill_loader.py::SkillLoaderTests::test_oversized_skill_is_rejected
+FAILED tests/test_state.py::test_resume_blocks_uncertain_side_effect_tool - A...
+FAILED tests/test_state.py::test_resume_refuses_changed_workspace_after_write
+FAILED tests/test_state.py::test_resume_refuses_failed_write_without_snapshot
+FAILED tests/test_state.py::test_manual_confirmed_execution_after_uncommitted_journal
+FAILED tests/test_state.py::test_manual_not_executed_retries_write_after_workspace_check
+FAILED tests/test_state.py::test_manual_not_executed_rejects_when_workspace_matches_target
+FAILED tests/test_state.py::test_non_verifiable_tool_requires_manual_verified_retry
+FAILED tests/test_state.py::test_manual_confirmed_execution_rejects_external_change
+35 failed, 124 passed, 3 skipped, 1 warning, 12 subtests passed in 18.51s

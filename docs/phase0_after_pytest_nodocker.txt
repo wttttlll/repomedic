@@ -1,0 +1,10 @@
+.................................s.................................... [ 39%]
+..s................................................s........ [ 73%]
+...............................................                          [100%]
+============================== warnings summary ===============================
+subagents\test_analyst.py:12
+  C:\Users\20866\Desktop\Agent\repomedic\repomedic\subagents\test_analyst.py:12: PytestCollectionWarning: cannot collect test class 'TestAnalystSubAgent' because it has a __init__ constructor (from: tests/test_subagent.py)
+    class TestAnalystSubAgent:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+174 passed, 3 skipped, 2 deselected, 1 warning, 14 subtests passed in 16.97s

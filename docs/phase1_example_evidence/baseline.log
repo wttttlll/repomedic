@@ -1,0 +1,15 @@
+=== target ===
+F                                                                        [100%]
+================================== FAILURES ===================================
+________________________________ test_discount ________________________________
+tests\test_order.py:4: in test_discount
+    assert order_total(100) == 90
+E   assert 101 == 90
+E    +  where 101 = order_total(100)
+=========================== short test summary info ===========================
+FAILED tests/test_order.py::test_discount - assert 101 == 90
+1 failed in 0.25s
+
+=== regression ===
+.                                                                        [100%]
+1 passed in 0.10s

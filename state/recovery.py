@@ -15,21 +15,33 @@ class RecoveryAction(str, Enum):
     RETRY = "retry"
     RECONCILE = "reconcile"
     REQUIRE_APPROVAL = "require_approval"
+    # Phase 2 recovery matrix
+    REUSE_RESULT = "reuse_result"
+    RETRY_SAFE = "retry_safe"
+    RESUME_VERIFICATION = "resume_verification"
+    FINALIZE_ARTIFACT = "finalize_artifact"
+    ROLLBACK = "rollback"
+    ABORT_CONFLICT = "abort_conflict"
 
 
 READ_ONLY_TOOLS = frozenset({
     "read_file",
     "list_files",
+    "list_tree",
+    "search_code",
     "search_files",
+    "show_diff",
     "run_tests",
     "load_skill",
     "inspect_ppt_template",
     "delegate_test_analysis",
 })
 
-WRITE_TOOLS = frozenset({"write_file", "generate_ppt"})
+WRITE_TOOLS = frozenset({"write_file", "apply_patch", "generate_ppt"})
 
 # 只有 write_file 能通过备份/目标文件内容可靠核对副作用。
+# apply_patch 的副作用由 PatchTransaction 状态和 worktree 校验处理；
+# 无法核对时仍要求人工确认。
 VERIFIABLE_SIDE_EFFECT_TOOLS = frozenset({"write_file"})
 
 

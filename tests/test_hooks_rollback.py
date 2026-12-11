@@ -16,6 +16,7 @@ from unittest.mock import patch
 
 import agent
 from hooks.hook_manager import HookManager
+from state import SQLiteStateStore, StateManager
 
 
 BAD = "def add(a, b):\n    return a - b\n"
@@ -134,6 +135,13 @@ class HooksRollbackTests(unittest.TestCase):
             (agent, "BASE", self.base),
             (
                 agent,
+                "STATE_MANAGER",
+                StateManager(
+                    SQLiteStateStore(self.base / "state.db")
+                ),
+            ),
+            (
+                agent,
                 "HOOKS",
                 HookManager(logger=self.logs.append),
             ),
@@ -158,8 +166,8 @@ class HooksRollbackTests(unittest.TestCase):
         if hasattr(agent, "SKILL_LOADER"):
             patcher = patch.object(
                 agent.SKILL_LOADER,
-                "select",
-                return_value=None,
+                "format_skill_catalog",
+                return_value="",
             )
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -174,10 +182,9 @@ class HooksRollbackTests(unittest.TestCase):
         if args.get("path") != "calc.py":
             raise ValueError("禁止修改其他文件")
 
-        self.calc.write_text(
-            args["content"],
-            encoding="utf-8",
-        )
+        # 模拟真实 local_tools.write_file 的字节写入，避免 Windows
+        # 文本模式把 \n 转成 \r\n，导致回滚哈希自然不一致。
+        self.calc.write_bytes(args["content"].encode("utf-8"))
 
         return "write_file 执行成功"
 

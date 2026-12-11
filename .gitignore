@@ -23,4 +23,19 @@ output/ppt/
 # Runtime data
 data/backups/
 data/state_data/
+data/artifacts/
+data/worktrees/
 templates
+# Runtime databases and logs
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+data/
+
+# IDE
+.idea/
+
+# Keep committed example evidence logs (runtime logs still ignored)
+!docs/**/*.log

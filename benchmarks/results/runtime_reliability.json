@@ -1,0 +1,87 @@
+{
+  "benchmark": "runtime_reliability_v1",
+  "date": "2026-12-07",
+  "environment": {
+    "python": "3.14.0",
+    "llm": "not used",
+    "docker": "not used",
+    "note": "B1 是 Phase 1 式策略的等价实现，不是旧版本二进制；B3 的 lease guard 使用确定性 Probe。"
+  },
+  "level1_decision_benchmark": {
+    "scenario_count": 13,
+    "repetitions": 200,
+    "total_decisions": 2600,
+    "strategies": [
+      {
+        "strategy": "B1_phase1_conservative",
+        "cases": 13,
+        "repetitions": 200,
+        "total_decisions": 2600,
+        "correct": 400,
+        "correct_rate": 0.1538,
+        "auto_recovery": 0,
+        "safe_block": 2000,
+        "incorrect": 600,
+        "duplicate_side_effects": 200,
+        "rollback_complete": 0,
+        "rollback_expected": 200,
+        "rollback_rate": 0.0,
+        "latency_ms_p50": 0.0004,
+        "latency_ms_p95": 0.0012
+      },
+      {
+        "strategy": "B2_reconciliation",
+        "cases": 13,
+        "repetitions": 200,
+        "total_decisions": 2600,
+        "correct": 2400,
+        "correct_rate": 0.9231,
+        "auto_recovery": 2000,
+        "safe_block": 400,
+        "incorrect": 200,
+        "duplicate_side_effects": 0,
+        "rollback_complete": 200,
+        "rollback_expected": 200,
+        "rollback_rate": 1.0,
+        "latency_ms_p50": 0.0055,
+        "latency_ms_p95": 0.0079
+      },
+      {
+        "strategy": "B3_lease_aware",
+        "cases": 13,
+        "repetitions": 200,
+        "total_decisions": 2600,
+        "correct": 2600,
+        "correct_rate": 1.0,
+        "auto_recovery": 2000,
+        "safe_block": 600,
+        "incorrect": 0,
+        "duplicate_side_effects": 0,
+        "rollback_complete": 200,
+        "rollback_expected": 200,
+        "rollback_rate": 1.0,
+        "latency_ms_p50": 0.0026,
+        "latency_ms_p95": 0.0049
+      }
+    ],
+    "interpretation": "correct/auto_recovery/safe_block 是 RecoveryProbe 决策分类，不是实际执行恢复成功次数。"
+  },
+  "level2_execution_recovery": {
+    "level": "execution_recovery",
+    "source": "tests/test_phase2_fault_injection.py",
+    "real_process_scenarios": 5,
+    "pytest_returncode": 0,
+    "passed": true,
+    "duration_seconds": 12.313,
+    "output_tail": ".....                                                                    [100%]\n5 passed in 9.65s\n",
+    "note": "真实子进程租约/崩溃/journal 测试；通过数不是决策矩阵的auto_recovery 计数。"
+  },
+  "lease_experiment": {
+    "iterations": 200,
+    "concurrent_blocked": 200,
+    "safe_takeover": 200,
+    "old_token_still_valid": false
+  },
+  "duration_seconds": 2.233,
+  "python_memory_peak_kib": 150.6
+}
